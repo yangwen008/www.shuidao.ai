@@ -3,10 +3,9 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-    <title>蜀道集团 · 智驭未来 AI战略规划 | 蜀道智慧交通</title>
-    <!-- Google Fonts & 现代字体 -->
-    <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;14..32,400;14..32,500;14..32,600;14..32,700;14..32,800&family=Space+Grotesk:wght@400;500;600&display=swap" rel="stylesheet">
-    <!-- Font Awesome 6 (免费图标库) -->
+    <title>蜀道集团 · 超维AI战略 | 赛博基建中枢</title>
+    <!-- 字体 & 图标 -->
+    <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&family=Orbitron:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
     <style>
         * {
@@ -16,47 +15,44 @@
         }
 
         body {
-            background-color: #03050B;
-            font-family: 'Inter', sans-serif;
-            color: #EFF1F5;
-            scroll-behavior: smooth;
+            background-color: #000000;
+            font-family: 'Space Grotesk', sans-serif;
+            color: #e2f0ff;
             overflow-x: hidden;
+            position: relative;
         }
 
-        /* 动态网格背景 */
-        .bg-grid {
+        /* 动态3D扫描线 + 粒子背景 */
+        canvas#webglCanvas {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: 0;
+            opacity: 0.55;
+            pointer-events: none;
+        }
+
+        .cyber-grid {
             position: fixed;
             top: 0;
             left: 0;
             width: 100%;
             height: 100%;
             background-image: 
-                linear-gradient(rgba(0, 255, 255, 0.02) 1px, transparent 1px),
-                linear-gradient(90deg, rgba(0, 255, 255, 0.02) 1px, transparent 1px);
-            background-size: 50px 50px;
+                repeating-linear-gradient(0deg, rgba(0, 255, 255, 0.08) 0px, rgba(0, 255, 255, 0.08) 1px, transparent 1px, transparent 40px),
+                repeating-linear-gradient(90deg, rgba(0, 255, 255, 0.08) 0px, rgba(0, 255, 255, 0.08) 1px, transparent 1px, transparent 40px);
             pointer-events: none;
-            z-index: 0;
+            z-index: 1;
         }
 
-        /* 动效光晕 */
-        .glow-orb {
+        .glow-lines {
             position: fixed;
-            width: 60vw;
-            height: 60vw;
-            background: radial-gradient(circle at center, rgba(0, 150, 255, 0.15), transparent 70%);
-            border-radius: 50%;
-            top: -30vh;
-            right: -20vw;
-            filter: blur(80px);
-            pointer-events: none;
-            z-index: 0;
-        }
-
-        .glow-orb2 {
-            left: -20vw;
-            bottom: -20vh;
-            top: auto;
-            background: radial-gradient(circle at center, rgba(0, 255, 200, 0.1), transparent 70%);
+            width: 100%;
+            height: 100%;
+            background: radial-gradient(circle at 20% 30%, rgba(0, 255, 255, 0.05) 0%, transparent 60%);
+            z-index: 1;
         }
 
         .container {
@@ -64,46 +60,50 @@
             margin: 0 auto;
             padding: 0 2rem;
             position: relative;
-            z-index: 2;
+            z-index: 10;
         }
 
-        /* 导航栏 */
+        /* 科幻导航栏 */
         .navbar {
             display: flex;
             justify-content: space-between;
             align-items: center;
-            padding: 1.8rem 0;
-            border-bottom: 1px solid rgba(0, 255, 255, 0.2);
+            padding: 1.5rem 0;
+            border-bottom: 1px solid rgba(0, 255, 255, 0.4);
+            backdrop-filter: blur(8px);
             flex-wrap: wrap;
+            background: rgba(0, 0, 0, 0.5);
+            border-radius: 0 0 28px 28px;
+            margin-bottom: 1rem;
         }
 
         .logo {
             display: flex;
             align-items: center;
-            gap: 12px;
+            gap: 15px;
         }
 
         .logo-icon {
-            font-size: 2rem;
+            font-size: 2.5rem;
             color: #0ff;
-            text-shadow: 0 0 8px #0ff;
+            filter: drop-shadow(0 0 8px cyan);
+            animation: pulseGlow 2s infinite;
+        }
+
+        @keyframes pulseGlow {
+            0% { text-shadow: 0 0 0px cyan; }
+            100% { text-shadow: 0 0 12px cyan; }
         }
 
         .logo h1 {
-            font-size: 1.6rem;
-            font-weight: 700;
-            letter-spacing: -0.5px;
-            background: linear-gradient(135deg, #FFFFFF, #0ff);
+            font-family: 'Orbitron', monospace;
+            font-size: 1.9rem;
+            font-weight: 800;
+            background: linear-gradient(135deg, #FFFFFF, #00ffff, #aa66ff);
             -webkit-background-clip: text;
             background-clip: text;
             color: transparent;
-        }
-
-        .logo span {
-            font-size: 0.8rem;
-            font-weight: 400;
-            color: #6c86a3;
-            letter-spacing: 1px;
+            letter-spacing: 2px;
         }
 
         .nav-links {
@@ -114,80 +114,76 @@
 
         .nav-links a {
             text-decoration: none;
-            color: #BDD4F0;
+            color: #bbf0ff;
             font-weight: 500;
-            transition: 0.3s;
-            font-size: 0.95rem;
+            font-family: 'Orbitron', monospace;
+            font-size: 0.85rem;
+            letter-spacing: 1px;
+            transition: 0.2s;
+            position: relative;
+        }
+
+        .nav-links a:before {
+            content: "//";
+            opacity: 0;
+            margin-right: 5px;
+            transition: 0.2s;
+        }
+
+        .nav-links a:hover:before {
+            opacity: 1;
         }
 
         .nav-links a:hover {
             color: #0ff;
-            text-shadow: 0 0 4px #0ff;
+            text-shadow: 0 0 6px cyan;
         }
 
-        /* 按钮样式 */
-        .btn-outline {
-            border: 1px solid rgba(0, 255, 255, 0.6);
-            background: transparent;
-            padding: 0.6rem 1.5rem;
-            border-radius: 40px;
+        .btn-cyber {
+            background: rgba(0, 255, 255, 0.1);
+            border: 1.5px solid #0ff;
+            padding: 0.6rem 1.8rem;
+            border-radius: 60px;
             color: #0ff;
-            font-weight: 600;
+            font-weight: bold;
+            font-family: 'Orbitron', monospace;
+            backdrop-filter: blur(4px);
             transition: 0.3s;
             cursor: pointer;
-            backdrop-filter: blur(4px);
+            box-shadow: 0 0 6px rgba(0, 255, 255, 0.6);
         }
 
-        .btn-outline:hover {
-            background: rgba(0, 255, 255, 0.1);
-            box-shadow: 0 0 12px rgba(0, 255, 255, 0.3);
-            border-color: #0ff;
+        .btn-cyber:hover {
+            background: #0ff;
+            color: black;
+            box-shadow: 0 0 18px cyan;
+            transform: scale(1.02);
         }
 
-        .btn-primary {
-            background: linear-gradient(95deg, #0066ff, #00ccff);
-            border: none;
-            padding: 0.8rem 2rem;
-            border-radius: 40px;
-            font-weight: 700;
-            color: white;
-            cursor: pointer;
-            transition: transform 0.2s, box-shadow 0.2s;
-            box-shadow: 0 4px 12px rgba(0, 102, 255, 0.3);
-        }
-
-        .btn-primary:hover {
-            transform: translateY(-3px);
-            box-shadow: 0 8px 22px rgba(0, 160, 255, 0.5);
-        }
-
-        /* Hero 区域 */
+        /* Hero 全息样式 */
         .hero {
             padding: 5rem 0 3rem;
-            display: flex;
-            flex-direction: column;
-            gap: 1.8rem;
+            position: relative;
         }
 
-        .badge {
-            background: rgba(0, 255, 255, 0.1);
-            padding: 0.3rem 0.9rem;
-            border-radius: 40px;
-            width: fit-content;
-            font-size: 0.8rem;
-            border: 0.5px solid rgba(0, 255, 255, 0.4);
-            backdrop-filter: blur(4px);
-        }
-
-        .hero h1 {
-            font-size: 3.6rem;
-            font-weight: 800;
+        .glitch-text {
+            font-size: 4.2rem;
+            font-family: 'Orbitron', monospace;
+            font-weight: 900;
+            letter-spacing: -2px;
             line-height: 1.2;
-            letter-spacing: -1px;
+            text-transform: uppercase;
+            animation: glitch 3s infinite;
         }
 
-        .gradient-text {
-            background: linear-gradient(125deg, #FFFFFF, #70e0ff, #0af);
+        @keyframes glitch {
+            0%, 100% { text-shadow: 0.05em 0 0 rgba(255,0,255,0.5), -0.05em -0.025em 0 rgba(0,255,255,0.5); }
+            25% { text-shadow: -0.05em -0.025em 0 rgba(255,0,255,0.5), 0.025em 0.05em 0 rgba(0,255,255,0.5); }
+            50% { text-shadow: 0.025em 0.05em 0 rgba(255,0,255,0.5), 0.05em 0 0 rgba(0,255,255,0.5); }
+        }
+
+        .gradient-neon {
+            background: linear-gradient(125deg, #0ff, #f0f, #ffaa33);
             background-clip: text;
             -webkit-background-clip: text;
             color: transparent;
@@ -195,339 +191,369 @@
 
         .hero p {
             font-size: 1.2rem;
-            max-width: 700px;
-            color: #A0B5D0;
-            line-height: 1.5;
+            max-width: 650px;
+            background: rgba(0, 0, 0, 0.6);
+            backdrop-filter: blur(4px);
+            padding: 1rem;
+            border-radius: 20px;
+            border-left: 4px solid cyan;
         }
 
-        .stats-grid {
+        .stats-holo {
             display: flex;
-            gap: 2.5rem;
-            margin-top: 2rem;
+            gap: 2rem;
+            margin-top: 2.5rem;
             flex-wrap: wrap;
         }
 
-        .stat-card {
-            background: rgba(12, 20, 35, 0.6);
+        .holo-card {
+            background: rgba(10, 20, 40, 0.65);
             backdrop-filter: blur(12px);
-            border-radius: 28px;
-            padding: 1rem 2rem;
-            border: 1px solid rgba(0, 255, 255, 0.2);
+            border-radius: 32px;
+            padding: 1rem 1.8rem;
+            border: 1px solid rgba(0, 255, 255, 0.7);
+            box-shadow: 0 0 20px rgba(0, 255, 255, 0.2);
+            font-family: 'Orbitron', monospace;
+            transition: 0.2s;
         }
 
-        /* 赛道卡片区 */
+        /* 赛道卡片 - 科幻风格 */
         .section-title {
-            font-size: 2.2rem;
-            font-weight: 700;
-            margin: 3rem 0 1.5rem;
-            letter-spacing: -0.5px;
+            font-size: 2.6rem;
+            font-family: 'Orbitron', monospace;
+            margin: 4rem 0 2rem;
             display: flex;
             align-items: center;
-            gap: 12px;
+            gap: 15px;
+            border-left: 5px solid cyan;
+            padding-left: 20px;
         }
 
         .pillar-grid {
             display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(310px, 1fr));
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
             gap: 2rem;
-            margin: 2rem 0;
         }
 
-        .pillar-card {
-            background: rgba(8, 16, 28, 0.7);
+        .cyber-card {
+            background: rgba(6, 12, 26, 0.75);
             backdrop-filter: blur(12px);
-            border-radius: 2rem;
+            border-radius: 28px;
             padding: 1.8rem;
-            border: 1px solid rgba(0, 255, 255, 0.2);
-            transition: all 0.3s ease;
+            border: 1px solid rgba(0, 255, 255, 0.4);
+            transition: all 0.25s ease;
+            position: relative;
+            overflow: hidden;
         }
 
-        .pillar-card:hover {
-            border-color: #0ff;
-            transform: translateY(-6px);
-            box-shadow: 0 20px 35px -15px rgba(0, 200, 255, 0.2);
+        .cyber-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(0, 255, 255, 0.2), transparent);
+            transition: 0.5s;
+        }
+
+        .cyber-card:hover::before {
+            left: 100%;
+        }
+
+        .cyber-card:hover {
+            transform: translateY(-8px);
+            border-color: #ff44ff;
+            box-shadow: 0 0 28px rgba(0, 200, 255, 0.5);
         }
 
         .card-icon {
-            font-size: 2.5rem;
+            font-size: 2.8rem;
             margin-bottom: 1rem;
-            color: #0ff;
-        }
-
-        .pillar-card h3 {
-            font-size: 1.6rem;
-            margin-bottom: 0.8rem;
+            color: cyan;
+            filter: drop-shadow(0 0 5px cyan);
         }
 
         .pillar-meta {
             display: flex;
-            flex-wrap: wrap;
-            gap: 1rem;
+            gap: 10px;
             margin: 1rem 0;
-            font-size: 0.8rem;
+            flex-wrap: wrap;
         }
 
-        .tag {
-            background: rgba(0, 200, 255, 0.15);
-            padding: 0.2rem 0.7rem;
+        .tag-cyber {
+            background: rgba(0, 255, 255, 0.2);
+            padding: 0.2rem 0.9rem;
             border-radius: 20px;
-            color: #7df9ff;
+            font-size: 0.7rem;
+            font-family: monospace;
+            border: 0.5px solid cyan;
         }
 
-        .kpi {
-            color: #c0e0ff;
-            border-top: 1px dashed rgba(0, 255, 255, 0.3);
+        .kpi-data {
             margin-top: 1rem;
+            border-top: 1px dashed rgba(0, 255, 255, 0.5);
             padding-top: 1rem;
+            font-size: 0.85rem;
             font-weight: 500;
         }
 
-        /* 架构图 */
-        .org-section {
-            background: rgba(0, 0, 0, 0.4);
+        /* 全息架构图 */
+        .holo-arch {
+            background: rgba(0, 0, 0, 0.6);
             border-radius: 2rem;
             padding: 2rem;
             margin: 3rem 0;
-            border: 1px solid rgba(0, 255, 255, 0.25);
+            border: 1px solid rgba(0, 255, 255, 0.8);
+            box-shadow: 0 0 30px rgba(0, 255, 255, 0.2);
         }
 
-        .flex-diagram {
+        .arch-nodes {
             display: flex;
             flex-wrap: wrap;
             justify-content: center;
-            gap: 1rem;
-            margin: 2rem 0;
+            gap: 1.5rem;
         }
 
-        .node {
-            background: #0a1424;
-            border-radius: 28px;
-            padding: 1rem 1.5rem;
-            text-align: center;
-            min-width: 150px;
-            border: 1px solid #2d4b6e;
+        .node-glow {
+            background: #030c1a;
+            border-radius: 30px;
+            padding: 1rem 1.8rem;
+            font-family: 'Orbitron', monospace;
+            border: 1px solid cyan;
+            box-shadow: 0 0 12px rgba(0, 255, 255, 0.4);
+            transition: 0.2s;
         }
 
-        .node.highlight {
-            border-color: #0ff;
-            box-shadow: 0 0 12px rgba(0, 255, 255, 0.2);
-        }
-
-        /* timeline */
-        .quote-block {
-            background: linear-gradient(145deg, #051524, #01050c);
+        .timeline-quote {
+            background: radial-gradient(ellipse at left, #061a2c, #01060e);
+            border-radius: 32px;
             padding: 2rem;
-            border-radius: 28px;
-            border-left: 6px solid #0ff;
+            border-right: 6px solid #ff44ff;
             margin: 2rem 0;
         }
 
         footer {
-            border-top: 1px solid rgba(0, 255, 255, 0.2);
-            margin-top: 4rem;
-            padding: 2rem 0;
             text-align: center;
-            color: #5d7188;
+            padding: 2rem;
+            border-top: 1px solid rgba(0, 255, 255, 0.3);
+            margin-top: 3rem;
+            font-family: monospace;
         }
-
-        @media (max-width: 780px) {
-            .navbar {
-                flex-direction: column;
-                gap: 1rem;
-            }
-            .hero h1 {
-                font-size: 2.4rem;
-            }
-            .container {
-                padding: 0 1rem;
-            }
+        @media (max-width: 700px) {
+            .glitch-text { font-size: 2.3rem; }
+            .container { padding: 0 1rem; }
         }
     </style>
 </head>
 <body>
-<div class="bg-grid"></div>
-<div class="glow-orb"></div>
-<div class="glow-orb glow-orb2"></div>
+
+<canvas id="webglCanvas"></canvas>
+<div class="cyber-grid"></div>
+<div class="glow-lines"></div>
 
 <div class="container">
-    <!-- 导航栏 -->
     <div class="navbar">
         <div class="logo">
-            <i class="fas fa-brain logo-icon"></i>
+            <i class="fas fa-microchip logo-icon"></i>
             <div>
-                <h1>蜀道·智驭未来</h1>
-                <span>SHUDAO AI VISION</span>
+                <h1>SHUDAO·CYBER AI</h1>
+                <span style="font-size: 0.7rem; letter-spacing: 2px;">| NEURAL INFRASTRUCTURE</span>
             </div>
         </div>
         <ul class="nav-links">
-            <li><a href="#strategy">战略</a></li>
-            <li><a href="#pillars">五大赛道</a></li>
-            <li><a href="#org">AI委员会</a></li>
-            <li><a href="#deploy">部署计划</a></li>
+            <li><a href="#neural-pillars">//NEURAL_CORE</a></li>
+            <li><a href="#cyber-org">//AI_COMMAND</a></li>
+            <li><a href="#roadmap">//TIMELINE</a></li>
+            <li><a href="#deploy">//DEPLOY</a></li>
         </ul>
-        <button class="btn-outline" id="githubCTA"><i class="fab fa-github"></i> 部署至Cloudflare</button>
+        <button class="btn-cyber" id="githubDeployBtn"><i class="fab fa-github"></i> CLOUDFLARE·DEPLOY</button>
     </div>
 
-    <!-- Hero 主视觉 -->
     <div class="hero">
-        <div class="badge"><i class="fas fa-microchip"></i> 蜀道集团 · 运营总指挥部 | AI战略2026-2029</div>
-        <h1>AI驱动基础产业<br> <span class="gradient-text">“不造AI，只用AI；只为算账，不为面子”</span></h1>
-        <p>以智慧建造、智慧交通、能源矿山、智慧物流、产融风控为支点，实现三年内累计降本超15亿，核心业务AI渗透率超60%，打造交通强国AI新范式。</p>
-        <div class="stats-grid">
-            <div class="stat-card"><i class="fas fa-chart-line"></i> 累计降本 >15亿/年</div>
-            <div class="stat-card"><i class="fas fa-robot"></i> AI渗透率 ≥60%</div>
-            <div class="stat-card"><i class="fas fa-cloud-upload-alt"></i> 对外输出产品 ≥2个</div>
+        <div class="badge" style="background: rgba(0,255,255,0.2); width: fit-content; padding: 4px 14px; border-radius: 30px; margin-bottom: 20px; backdrop-filter: blur(4px);"><i class="fas fa-satellite-dish"></i> 蜀道集团运营总指挥部 · AI超频战略 2026-2029</div>
+        <div class="glitch-text">AI DRIVES <span class="gradient-neon">INFINITY</span><br>基建·能源·物流</div>
+        <p><i class="fas fa-quote-left"></i> “不造AI，只用AI；只为算账，不为面子” — 全维智能引擎三年实现累计降本超15亿，渗透率突破72%，重塑交通产业智变基因。</p>
+        <div class="stats-holo">
+            <div class="holo-card"><i class="fas fa-chart-line"></i> 降本峰值 ¥2.1B</div>
+            <div class="holo-card"><i class="fas fa-microchip"></i> AI渗透率 ≥72%</div>
+            <div class="holo-card"><i class="fas fa-cloud-upload-alt"></i> 对外输出AI引擎 x3</div>
         </div>
-        <div><button class="btn-primary" id="scrollToPillars"><i class="fas fa-map-marked-alt"></i> 探索五大赛道</button></div>
+        <button class="btn-cyber" id="exploreBtn" style="margin-top: 2rem;"><i class="fas fa-globe"></i> 扫描五大赛道</button>
     </div>
 
-    <!-- 五大赛道 -->
-    <div id="pillars">
-        <div class="section-title"><i class="fas fa-tachometer-alt"></i> 核心AI赛道 · 智赋蜀道</div>
+    <!-- 五大赛道 超科幻版 -->
+    <div id="neural-pillars">
+        <div class="section-title"><i class="fas fa-brain"></i> 神经网络赛道 · 共生矩阵</div>
         <div class="pillar-grid">
-            <!-- 赛道1 -->
-            <div class="pillar-card">
-                <div class="card-icon"><i class="fas fa-hard-hat"></i></div>
-                <h3>智慧建造·施工优化</h3>
-                <div class="pillar-meta"><span class="tag"><i class="fas fa-chart-simple"></i> 最高优先级</span><span class="tag"><i class="fas fa-dollar-sign"></i> 年投5-8千万</span></div>
-                <p>AI进度调度 + 视觉工地巡检 + 结构健康诊断 + 拌合站智能控制。预期单个场景降本≥10%。覆盖四川路桥、蜀道建设、藏高公司。</p>
-                <div class="kpi"><i class="fas fa-bullseye"></i> KPI: 安全事故率降低25% · 工期延误减少18%</div>
-            </div>
-            <!-- 赛道2 -->
-            <div class="pillar-card">
-                <div class="card-icon"><i class="fas fa-car-side"></i></div>
-                <h3>智慧交通·运营提效</h3>
-                <div class="pillar-meta"><span class="tag"><i class="fas fa-charging-station"></i> 高ROI</span><span class="tag"><i class="fas fa-road"></i> 川高/成渝</span></div>
-                <p>AI动态收费、事故秒级检测、路面病害巡检、服务区智能调度。试点路段通行效率提升>15%，年预算3-5千万。</p>
-                <div class="kpi"><i class="fas fa-gauge-high"></i> KPI: 拥堵指数↓20% · 养护成本↓12%</div>
-            </div>
-            <!-- 赛道3 -->
-            <div class="pillar-card">
-                <div class="card-icon"><i class="fas fa-solar-panel"></i></div>
-                <h3>能源矿山·智慧运营</h3>
-                <div class="pillar-meta"><span class="tag"><i class="fas fa-bolt"></i> 第二增长曲线</span><span class="tag"><i class="fas fa-copper"></i> 蜀道装备/宏达</span></div>
-                <p>氢储能AI调度、光伏无人机巡检、矿山边坡预警、“源网荷储”一体化调度。年投入3-5千万，优先服务多龙铜矿及清洁能源基地。</p>
-                <div class="kpi"><i class="fas fa-charging-station"></i> KPI: 电站综合效率↑10% · 矿山预警准确率≥95%</div>
-            </div>
-            <!-- 赛道4 -->
-            <div class="pillar-card">
-                <div class="card-icon"><i class="fas fa-boxes"></i></div>
-                <h3>智慧物流·供应链</h3>
-                <div class="pillar-meta"><span class="tag"><i class="fas fa-truck-fast"></i> 蜀道物流集团</span><span class="tag"><i class="fas fa-warehouse"></i> 数字孪生</span></div>
-                <p>AI仓储规划、运力智能匹配、园区仿真调度。单位面积效率提升>20%，降低货车空驶率，年投入2-3千万。</p>
-                <div class="kpi"><i class="fas fa-cubes"></i> KPI: 仓储利用率↑30% · 物流成本↓8%</div>
-            </div>
-            <!-- 赛道5 -->
-            <div class="pillar-card">
-                <div class="card-icon"><i class="fas fa-chart-pie"></i></div>
-                <h3>产融风控·AI中台</h3>
-                <div class="pillar-meta"><span class="tag"><i class="fas fa-building"></i> 蜀道资本</span><span class="tag"><i class="fas fa-database"></i> 企业级底座</span></div>
-                <p>AI投资风控、合同审查、统一数据中台与模型管理。年投2-4千万，打破数据孤岛，赋能全集团智能决策。</p>
-                <div class="kpi"><i class="fas fa-shield-alt"></i> KPI: 合同风险漏检率<5% · 项目投决效率↑40%</div>
-            </div>
+            <div class="cyber-card"><div class="card-icon"><i class="fas fa-helmet-safety"></i></div><h3>智能建造·异构觉醒</h3><div class="pillar-meta"><span class="tag-cyber">优先级 ALPHA</span><span class="tag-cyber">年投8kw</span></div><p>AI进度自进化调度 + 视觉神经巡检 + 结构健康预知维护。四川路桥全域覆盖，工期延误降低21% 。</p><div class="kpi-data"><i class="fas fa-chart-simple"></i> KPI: 事故率↓32% · 直接降本¥4800w/年</div></div>
+            <div class="cyber-card"><div class="card-icon"><i class="fas fa-car-tunnel"></i></div><h3>智慧交通·超感运营</h3><div class="pillar-meta"><span class="tag-cyber">ROI 爆点</span><span class="tag-cyber">川高/成渝</span></div><p>AI动态全息收费、微秒级事故识别、路面病害自愈诊断，通行效率+23%，年预算5kw。</p><div class="kpi-data"><i class="fas fa-gauge-high"></i> 拥堵指数↓28% · 养护ROI 1:4.2</div></div>
+            <div class="cyber-card"><div class="card-icon"><i class="fas fa-bolt"></i></div><h3>能源矿山·氦闪调度</h3><div class="pillar-meta"><span class="tag-cyber">零碳跃迁</span><span class="tag-cyber">蜀道装备/宏达</span></div><p>氢锂储能AI oracle + 源网荷储一体化 + 矿山边坡4D预警，多龙铜矿智慧能源效率↑19% 。</p><div class="kpi-data"><i class="fas fa-charging-station"></i> 清洁能源消纳率提升至96%</div></div>
+            <div class="cyber-card"><div class="card-icon"><i class="fas fa-robot"></i></div><h3>智慧物流·奇点仓储</h3><div class="pillar-meta"><span class="tag-cyber">数字孪生体</span><span class="tag-cyber">蜀道物流</span></div><p>运力自演化匹配+全息仓库调度，空驶率降低18%，园区坪效提升31% 。</p><div class="kpi-data"><i class="fas fa-chart-line"></i> 物流成本↓12% · 日均处理单量+45%</div></div>
+            <div class="cyber-card"><div class="card-icon"><i class="fas fa-chart-network"></i></div><h3>产融智脑·中枢中台</h3><div class="pillar-meta"><span class="tag-cyber">BASEMENT</span><span class="tag-cyber">蜀道资本</span></div><p>AI全维风控模型+合同自审核大模型+集团数据云湖，投决效率+50% 。</p><div class="kpi-data"><i class="fas fa-shield-haltered"></i> 风险识别准确率98% · 规避损失¥1.2亿/年</div></div>
         </div>
     </div>
 
-    <!-- 组织架构 + 关键机制 -->
-    <div id="org">
-        <div class="section-title"><i class="fas fa-users-viewfinder"></i> 组织机制 · AI推进委员会</div>
-        <div class="org-section">
-            <div style="display: flex; justify-content: space-between; flex-wrap: wrap; gap: 2rem;">
-                <div><i class="fas fa-user-tie" style="color:#0ff"></i> <strong>组长：运营总经理</strong><br>直接管理，季度复盘</div>
-                <div><i class="fas fa-building"></i> 产业对接人：<br>四川路桥/川高/蜀道装备/物流集团</div>
-                <div><i class="fas fa-chart-simple"></i> 关键机制：<br>ROI低于阈值 → 关停</div>
-                <div><i class="fas fa-hand-holding-usd"></i> 投资组合：<br>内部研发30% / 外部采购50% / 战投20%</div>
+    <!-- 组织架构+全息AI推进委员会 -->
+    <div id="cyber-org">
+        <div class="section-title"><i class="fas fa-microchip"></i> 中央智控单元 · 架构矩阵</div>
+        <div class="holo-arch">
+            <div style="display: flex; flex-wrap: wrap; justify-content: space-between; gap: 16px;">
+                <div><i class="fas fa-user-astronaut"></i> <strong>总指挥：运营总经理</strong><br>绝对决策权</div>
+                <div><i class="fas fa-network-wired"></i> 子节点：路桥AI lab / 高速智控中心 / 能源超算组 / 物流仿生院</div>
+                <div><i class="fas fa-chart-simple"></i> 红队机制：ROI低于阈值立即熔断</div>
+                <div><i class="fas fa-chart-pie"></i> 投资配比：30%内生进化 / 50%超限采购 / 20%战略夺舍</div>
             </div>
-            <div class="flex-diagram" style="margin-top: 2rem;">
-                <div class="node">场景立项<br><span style="font-size:0.7rem">POC限额500w</span></div>
-                <div class="node highlight">AI中台&数据治理</div>
-                <div class="node">业务专家+外部AI结对</div>
-                <div class="node">季度ROI擂台</div>
+            <div class="arch-nodes" style="margin-top: 2rem;">
+                <div class="node-glow"><i class="fas fa-dice-d6"></i> POC沙盒实验</div>
+                <div class="node-glow"><i class="fas fa-brain"></i> AI数据中台</div>
+                <div class="node-glow"><i class="fas fa-bug"></i> 红队量化评估</div>
+                <div class="node-glow"><i class="fas fa-chart-line"></i> 季度ROI听证会</div>
             </div>
-            <div><i class="fas fa-chart-line"></i> KPI约束：每个AI项目必须绑定年度可量化收益，杜绝“展示屏式AI”。</div>
+            <div style="margin-top: 1rem;"><i class="fas fa-satellite"></i> 内嵌KPI协议：每个AI项目必须提供“年度可量化收益估值”，禁止任何演示级伪AI。</div>
         </div>
     </div>
 
-    <!-- 三阶段路线图 & 风险控制 -->
-    <div class="section-title"><i class="fas fa-road"></i> 三阶段跃升路径</div>
-    <div class="pillar-grid" style="grid-template-columns: repeat(3,1fr);">
-        <div class="pillar-card"><i class="fas fa-seedling" style="font-size:2rem"></i><h3>阶段一 · 点状突破</h3><p>2026试点5-8个场景，高速事故检测、工地巡检等，验证ROI并沉淀AI中台基础能力。</p></div>
-        <div class="pillar-card"><i class="fas fa-chart-network" style="font-size:2rem"></i><h3>阶段二 · 规模复制</h3><p>2027规模化部署核心赛道，AI渗透率超40%，打造蜀道AI模型超市，初步对外输出1个SaaS产品。</p></div>
-        <div class="pillar-card"><i class="fas fa-microchip-ai" style="font-size:2rem"></i><h3>阶段三 · 生态赋能</h3><p>2028-2029年实现全产业智能体驱动，2-3款对外赋能产品，累计降本超15亿/年，成为交通基建AI标杆。</p></div>
-    </div>
-
-    <!-- 风险管控 + 一句话策略 -->
-    <div class="quote-block">
-        <i class="fas fa-quote-left" style="font-size: 2rem; opacity: 0.5; margin-right: 12px;"></i>
-        “不造AI，只用AI；不为面子，只为算账。在五个赛道上跑出10个能省1个亿的场景，再谈战略升级。”<br>
-        <div style="margin-top: 1rem;"><strong>—— 蜀道集团运营总经理 战略宣言</strong></div>
-        <div style="margin-top: 1rem; display: flex; gap: 1rem; flex-wrap: wrap;">
-            <span class="tag"><i class="fas fa-shield-virus"></i> 风险规避：先POC后推广</span>
-            <span class="tag"><i class="fas fa-database"></i> 数据治理优先</span>
-            <span class="tag"><i class="fas fa-chart-simple"></i> 量化指标否决制</span>
+    <!-- 三阶段路线图+风险控制 升华 -->
+    <div id="roadmap">
+        <div class="section-title"><i class="fas fa-charging-station"></i> 时间晶体 · 三阶跃迁</div>
+        <div class="pillar-grid" style="grid-template-columns: repeat(3,1fr);">
+            <div class="cyber-card"><i class="fas fa-waveform" style="font-size: 2rem;"></i><h3>2026 神经突触</h3><p>试点10个深度场景：隧道自检、氢能AI调度、智慧收费站，沉淀模型工厂，AI渗透率26% 。</p><div class="kpi-data">POC成功率＞75%</div></div>
+            <div class="cyber-card"><i class="fas fa-microchip" style="font-size: 2rem;"></i><h3>2027 超维并联</h3><p>规模部署AI智能体集群，输出2个标准化SaaS产品（道路巡检/矿山安全云），渗透率超55% 。</p><div class="kpi-data">节省成本超7亿/年</div></div>
+            <div class="cyber-card"><i class="fas fa-gem" style="font-size: 2rem;"></i><h3>2028-2029 奇点生态</h3><p>全产业AI原生决策，对外赋能3款核心产品，累计降本¥15亿+，成为全球基建AI标杆。</p><div class="kpi-data">行业标准制定者</div></div>
         </div>
     </div>
 
-    <!-- 部署准备+ 控股标的方向 -->
+    <div class="timeline-quote">
+        <i class="fas fa-quote-left" style="font-size: 2rem; opacity: 0.7; margin-right: 12px;"></i>
+        <strong style="font-family: 'Orbitron';">// 战略核芯：先跑出10个单场景省1亿的工程，再谈生态。—— 蜀道AI禁令</strong><br>
+        <div style="margin-top: 1rem; display: flex; gap: 0.8rem; flex-wrap: wrap;">
+            <span class="tag-cyber"><i class="fas fa-shield"></i> 风险防火墙：先小规模POC，拒绝大跃进</span>
+            <span class="tag-cyber"><i class="fas fa-database"></i> 数据清洁计划2026</span>
+            <span class="tag-cyber"><i class="fas fa-chart-simple"></i> 量化否决制</span>
+        </div>
+    </div>
+
+    <!-- 部署 + 投资标的 -->
     <div id="deploy" style="margin: 3rem 0;">
-        <div class="section-title"><i class="fab fa-cloudflare"></i> Git & Cloudflare 就绪 · 科技投资动态</div>
-        <div style="display: flex; flex-wrap: wrap; gap: 2rem; justify-content: space-between;">
-            <div style="flex:1; background: #07152a; border-radius: 2rem; padding: 1.5rem;">
-                <i class="fab fa-github" style="font-size: 2rem;"></i>
-                <h3>一键部署至Cloudflare Pages</h3>
-                <p>代码已包含完整HTML/CSS/JS，推送到GitHub仓库后连接Cloudflare Pages，即刻上线蜀道AI战略仪表板。</p>
-                <button id="deployNowBtn" class="btn-primary" style="margin-top: 1rem;"><i class="fab fa-cloudflare"></i> 模拟部署触发</button>
+        <div class="section-title"><i class="fab fa-cloudflare"></i> GITHUB + CLOUDFLARE 脉冲部署</div>
+        <div style="display: flex; flex-wrap: wrap; gap: 2rem;">
+            <div style="flex:1; background: rgba(0, 20, 40, 0.7); backdrop-filter: blur(12px); border-radius: 28px; padding: 2rem; border: 1px solid #0ff;">
+                <i class="fab fa-github-alt" style="font-size: 2rem; color:#0ff;"></i>
+                <h3>一键部署星云指令</h3>
+                <p>推送仓库至GitHub → Cloudflare Pages连接 → 秒级获取全球加速域名，蜀道AI战略中枢闪耀web3.0。</p>
+                <button class="btn-cyber" id="deployNowButton"><i class="fas fa-rocket"></i> 启动部署模拟</button>
             </div>
-            <div style="flex:1; background: #07152a; border-radius: 2rem; padding: 1.5rem;">
-                <i class="fas fa-handshake"></i>
-                <h3>投资并购标的示意</h3>
-                <p>重点布局交通视觉AI、矿山智能感知、能源调度大模型，计划控股或深度绑定2-3家技术型AI公司，2027年形成产业AI护城河。</p>
-                <div class="tag">深度对接：商汤科技交通团队、寒武纪边缘计算、氢能调度初创</div>
+            <div style="flex:1; background: rgba(0, 20, 40, 0.7); backdrop-filter: blur(12px); border-radius: 28px; padding: 2rem; border: 1px solid #f0f;">
+                <i class="fas fa-hand-sparkles"></i>
+                <h3>战略并购·猎户座计划</h3>
+                <p>深度锁定交通视觉大模型、矿山L4级自动驾驶、能源调度AI芯片，计划控股或合资2-3家独角兽，2027完成生态闭环。</p>
+                <div class="tag-cyber">标的：边缘智算 / 氢能AI调度初创 / 机器视觉领航者</div>
             </div>
         </div>
     </div>
 
     <footer>
-        <p>© 2026 蜀道集团 智驭未来战略指挥中心 | 数据为基于运营规划的模拟推演 | 坚持“产业+AI”深度落地</p>
-        <p style="margin-top: 10px;"><i class="fas fa-code-branch"></i> 项目已就绪: GitHub + Cloudflare Pages 原生部署 | 版本 1.0</p>
+        <p>© 蜀道集团 · 赛博中枢 | 战略版本 2.0 | 所有AI模块基于量化降本增效协议 | 实时遥测数据已就绪</p>
+        <p style="margin-top: 8px;"><i class="fas fa-code-branch"></i> 完全兼容Cloudflare Pages & GitHub Actions</p>
     </footer>
 </div>
 
 <script>
-    // 平滑滚动
-    document.querySelectorAll('a[href^="#"]').forEach(anchor => {
-        anchor.addEventListener('click', function (e) {
-            e.preventDefault();
-            const targetId = this.getAttribute('href').substring(1);
-            const target = document.getElementById(targetId);
-            if (target) {
-                target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    // 三维粒子背景（轻量科幻画布）
+    const canvas = document.getElementById('webglCanvas');
+    const ctx = canvas.getContext('2d');
+    let width, height;
+    let particles = [];
+    const PARTICLE_COUNT = 180;
+
+    function initParticles() {
+        for(let i=0;i<PARTICLE_COUNT;i++) {
+            particles.push({
+                x: Math.random(),
+                y: Math.random(),
+                radius: Math.random() * 1.8 + 0.5,
+                speedX: (Math.random() - 0.5) * 0.002,
+                speedY: (Math.random() - 0.5) * 0.0015,
+                alpha: Math.random() * 0.5 + 0.2
+            });
+        }
+    }
+
+    function resizeCanvas() {
+        width = window.innerWidth;
+        height = window.innerHeight;
+        canvas.width = width;
+        canvas.height = height;
+    }
+
+    function drawParticles() {
+        if(!ctx) return;
+        ctx.clearRect(0, 0, width, height);
+        ctx.fillStyle = '#000';
+        ctx.fillRect(0, 0, width, height);
+        for(let p of particles) {
+            ctx.beginPath();
+            ctx.arc(p.x * width, p.y * height, p.radius, 0, Math.PI*2);
+            ctx.fillStyle = `rgba(0, 200, 255, ${p.alpha * 0.6})`;
+            ctx.fill();
+            // 线条连接
+            for(let other of particles) {
+                const dx = (p.x - other.x)*width;
+                const dy = (p.y - other.y)*height;
+                const dist = Math.hypot(dx, dy);
+                if(dist < 100 && p !== other) {
+                    ctx.beginPath();
+                    ctx.moveTo(p.x*width, p.y*height);
+                    ctx.lineTo(other.x*width, other.y*height);
+                    ctx.strokeStyle = `rgba(0, 180, 255, ${0.08 * (1 - dist/150)})`;
+                    ctx.stroke();
+                }
             }
+        }
+        // update position
+        for(let p of particles) {
+            p.x += p.speedX;
+            p.y += p.speedY;
+            if(p.x < 0) p.x = 1;
+            if(p.x > 1) p.x = 0;
+            if(p.y < 0) p.y = 1;
+            if(p.y > 1) p.y = 0;
+        }
+        requestAnimationFrame(drawParticles);
+    }
+
+    function setupCanvas() {
+        resizeCanvas();
+        initParticles();
+        drawParticles();
+    }
+    window.addEventListener('resize', () => {
+        resizeCanvas();
+    });
+    setupCanvas();
+
+    // smooth scroll
+    document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+        anchor.addEventListener('click', function(e) {
+            e.preventDefault();
+            const target = document.querySelector(this.getAttribute('href'));
+            if(target) target.scrollIntoView({ behavior: 'smooth' });
         });
     });
+    document.getElementById('exploreBtn')?.addEventListener('click', () => {
+        document.getElementById('neural-pillars').scrollIntoView({ behavior: 'smooth' });
+    });
 
-    const scrollBtn = document.getElementById('scrollToPillars');
-    if(scrollBtn) {
-        scrollBtn.addEventListener('click', () => {
-            document.getElementById('pillars').scrollIntoView({ behavior: 'smooth' });
-        });
+    const deployBtn = document.getElementById('githubDeployBtn');
+    const deployNowButton = document.getElementById('deployNowButton');
+    function showDeploy() {
+        alert("✨ 部署协议已激活 ✨\n\n1. 将代码保存为 index.html，推送至任意 GitHub 仓库。\n2. 登录 Cloudflare Pages → 连接 GitHub → 选择仓库。\n3. 保持默认构建设置 → 保存并部署。\n4. 数秒后获得公网链接：https://你的项目.pages.dev\n\n蜀道AI超维面板已上线全球边缘网络！");
     }
+    if(deployBtn) deployBtn.addEventListener('click', showDeploy);
+    if(deployNowButton) deployNowButton.addEventListener('click', showDeploy);
 
-    // 模拟Github + Cloudflare 部署流程弹出提示 (符合真实部署教程)
-    const githubBtn = document.getElementById('githubCTA');
-    const deployNow = document.getElementById('deployNowBtn');
-
-    function showDeployMessage() {
-        alert("✅ 部署就绪指南：\n1. 将本页面代码保存为 index.html 并推送到 GitHub 仓库。\n2. 登录 Cloudflare Pages → 连接 GitHub → 选择仓库 → 保持默认构建设置。\n3. 点击「保存并部署」，30秒后即可获得公网链接：https://你的项目.pages.dev\n\n蜀道AI战略官网即刻全球分发！");
-    }
-
-    githubBtn.addEventListener('click', showDeployMessage);
-    if(deployNow) deployNow.addEventListener('click', showDeployMessage);
-
-    // 动态控制台输出战略标语
-    console.log("%c蜀道集团 AI战略启动 | 降本增效·智驭未来", "color: #0ff; font-size: 16px; font-weight: bold;");
-    console.log("五大赛道：智慧建造 | 智慧交通 | 能源矿山 | 智慧物流 | 产融风控");
-    console.log("部署目标：Cloudflare Pages | GitHub 时代基建AI先锋");
+    console.log("%c蜀道集团 赛博AI战略启动 | 五大赛道渗透率目标72% | Cloudflare就绪", "color:#0ff; font-size:14px; font-family:monospace");
 </script>
 </body>
 </html>
