@@ -1,299 +1,533 @@
 <!DOCTYPE html>
-<html lang="zh-CN" class="scroll-smooth">
+<html lang="zh-CN">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>蜀道数智大脑 | Shudao AI Brain</title>
-    <meta name="description" content="蜀道集团AI发展战略规划展示 - 重塑万亿级交通产业新范式">
-    
-    <!-- Tailwind CSS -->
-    <script src="https://cdn.tailwindcss.com"></script>
-    <!-- AOS Animation Library -->
-    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
-    <!-- Google Fonts -->
-    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@300;400;700;900&display=swap" rel="stylesheet">
-    
-    <script>
-        tailwind.config = {
-            theme: {
-                extend: {
-                    fontFamily: {
-                        sans: ['"Noto Sans SC"', 'sans-serif'],
-                    },
-                    colors: {
-                        shudao: {
-                            dark: '#0B0F19',
-                            primary: '#00D4FF',
-                            secondary: '#7000FF',
-                            accent: '#00FF94'
-                        }
-                    },
-                    animation: {
-                        'pulse-slow': 'pulse 4s cubic-bezier(0.4, 0, 0.6, 1) infinite',
-                        'float': 'float 6s ease-in-out infinite',
-                    },
-                    keyframes: {
-                        float: {
-                            '0%, 100%': { transform: 'translateY(0)' },
-                            '50%': { transform: 'translateY(-20px)' },
-                        }
-                    }
-                }
-            }
-        }
-    </script>
-    
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <title>蜀道集团 · 智驭未来 AI战略规划 | 蜀道智慧交通</title>
+    <!-- Google Fonts & 现代字体 -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;14..32,400;14..32,500;14..32,600;14..32,700;14..32,800&family=Space+Grotesk:wght@400;500;600&display=swap" rel="stylesheet">
+    <!-- Font Awesome 6 (免费图标库) -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
     <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
         body {
-            background-color: #0B0F19;
-            color: #E2E8F0;
+            background-color: #03050B;
+            font-family: 'Inter', sans-serif;
+            color: #EFF1F5;
+            scroll-behavior: smooth;
             overflow-x: hidden;
         }
-        /* 玻璃拟态效果 */
-        .glass {
-            background: rgba(255, 255, 255, 0.03);
-            backdrop-filter: blur(10px);
-            -webkit-backdrop-filter: blur(10px);
-            border: 1px solid rgba(255, 255, 255, 0.05);
-        }
-        .glass-hover:hover {
-            background: rgba(255, 255, 255, 0.08);
-            border: 1px solid rgba(0, 212, 255, 0.3);
-            box-shadow: 0 0 20px rgba(0, 212, 255, 0.15);
-        }
-        /* 文字渐变 */
-        .text-gradient {
-            background: linear-gradient(135deg, #00D4FF 0%, #7000FF 100%);
-            -webkit-background-clip: text;
-            -webkit-text-fill-color: transparent;
-        }
-        /* Canvas 背景 */
-        #canvas-bg {
+
+        /* 动态网格背景 */
+        .bg-grid {
             position: fixed;
             top: 0;
             left: 0;
             width: 100%;
             height: 100%;
-            z-index: -1;
-            opacity: 0.6;
+            background-image: 
+                linear-gradient(rgba(0, 255, 255, 0.02) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(0, 255, 255, 0.02) 1px, transparent 1px);
+            background-size: 50px 50px;
+            pointer-events: none;
+            z-index: 0;
         }
-        .glow-point {
-            box-shadow: 0 0 15px #00D4FF;
+
+        /* 动效光晕 */
+        .glow-orb {
+            position: fixed;
+            width: 60vw;
+            height: 60vw;
+            background: radial-gradient(circle at center, rgba(0, 150, 255, 0.15), transparent 70%);
+            border-radius: 50%;
+            top: -30vh;
+            right: -20vw;
+            filter: blur(80px);
+            pointer-events: none;
+            z-index: 0;
+        }
+
+        .glow-orb2 {
+            left: -20vw;
+            bottom: -20vh;
+            top: auto;
+            background: radial-gradient(circle at center, rgba(0, 255, 200, 0.1), transparent 70%);
+        }
+
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 0 2rem;
+            position: relative;
+            z-index: 2;
+        }
+
+        /* 导航栏 */
+        .navbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 1.8rem 0;
+            border-bottom: 1px solid rgba(0, 255, 255, 0.2);
+            flex-wrap: wrap;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .logo-icon {
+            font-size: 2rem;
+            color: #0ff;
+            text-shadow: 0 0 8px #0ff;
+        }
+
+        .logo h1 {
+            font-size: 1.6rem;
+            font-weight: 700;
+            letter-spacing: -0.5px;
+            background: linear-gradient(135deg, #FFFFFF, #0ff);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+        }
+
+        .logo span {
+            font-size: 0.8rem;
+            font-weight: 400;
+            color: #6c86a3;
+            letter-spacing: 1px;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 2rem;
+            list-style: none;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: #BDD4F0;
+            font-weight: 500;
+            transition: 0.3s;
+            font-size: 0.95rem;
+        }
+
+        .nav-links a:hover {
+            color: #0ff;
+            text-shadow: 0 0 4px #0ff;
+        }
+
+        /* 按钮样式 */
+        .btn-outline {
+            border: 1px solid rgba(0, 255, 255, 0.6);
+            background: transparent;
+            padding: 0.6rem 1.5rem;
+            border-radius: 40px;
+            color: #0ff;
+            font-weight: 600;
+            transition: 0.3s;
+            cursor: pointer;
+            backdrop-filter: blur(4px);
+        }
+
+        .btn-outline:hover {
+            background: rgba(0, 255, 255, 0.1);
+            box-shadow: 0 0 12px rgba(0, 255, 255, 0.3);
+            border-color: #0ff;
+        }
+
+        .btn-primary {
+            background: linear-gradient(95deg, #0066ff, #00ccff);
+            border: none;
+            padding: 0.8rem 2rem;
+            border-radius: 40px;
+            font-weight: 700;
+            color: white;
+            cursor: pointer;
+            transition: transform 0.2s, box-shadow 0.2s;
+            box-shadow: 0 4px 12px rgba(0, 102, 255, 0.3);
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 22px rgba(0, 160, 255, 0.5);
+        }
+
+        /* Hero 区域 */
+        .hero {
+            padding: 5rem 0 3rem;
+            display: flex;
+            flex-direction: column;
+            gap: 1.8rem;
+        }
+
+        .badge {
+            background: rgba(0, 255, 255, 0.1);
+            padding: 0.3rem 0.9rem;
+            border-radius: 40px;
+            width: fit-content;
+            font-size: 0.8rem;
+            border: 0.5px solid rgba(0, 255, 255, 0.4);
+            backdrop-filter: blur(4px);
+        }
+
+        .hero h1 {
+            font-size: 3.6rem;
+            font-weight: 800;
+            line-height: 1.2;
+            letter-spacing: -1px;
+        }
+
+        .gradient-text {
+            background: linear-gradient(125deg, #FFFFFF, #70e0ff, #0af);
+            background-clip: text;
+            -webkit-background-clip: text;
+            color: transparent;
+        }
+
+        .hero p {
+            font-size: 1.2rem;
+            max-width: 700px;
+            color: #A0B5D0;
+            line-height: 1.5;
+        }
+
+        .stats-grid {
+            display: flex;
+            gap: 2.5rem;
+            margin-top: 2rem;
+            flex-wrap: wrap;
+        }
+
+        .stat-card {
+            background: rgba(12, 20, 35, 0.6);
+            backdrop-filter: blur(12px);
+            border-radius: 28px;
+            padding: 1rem 2rem;
+            border: 1px solid rgba(0, 255, 255, 0.2);
+        }
+
+        /* 赛道卡片区 */
+        .section-title {
+            font-size: 2.2rem;
+            font-weight: 700;
+            margin: 3rem 0 1.5rem;
+            letter-spacing: -0.5px;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .pillar-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(310px, 1fr));
+            gap: 2rem;
+            margin: 2rem 0;
+        }
+
+        .pillar-card {
+            background: rgba(8, 16, 28, 0.7);
+            backdrop-filter: blur(12px);
+            border-radius: 2rem;
+            padding: 1.8rem;
+            border: 1px solid rgba(0, 255, 255, 0.2);
+            transition: all 0.3s ease;
+        }
+
+        .pillar-card:hover {
+            border-color: #0ff;
+            transform: translateY(-6px);
+            box-shadow: 0 20px 35px -15px rgba(0, 200, 255, 0.2);
+        }
+
+        .card-icon {
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+            color: #0ff;
+        }
+
+        .pillar-card h3 {
+            font-size: 1.6rem;
+            margin-bottom: 0.8rem;
+        }
+
+        .pillar-meta {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 1rem;
+            margin: 1rem 0;
+            font-size: 0.8rem;
+        }
+
+        .tag {
+            background: rgba(0, 200, 255, 0.15);
+            padding: 0.2rem 0.7rem;
+            border-radius: 20px;
+            color: #7df9ff;
+        }
+
+        .kpi {
+            color: #c0e0ff;
+            border-top: 1px dashed rgba(0, 255, 255, 0.3);
+            margin-top: 1rem;
+            padding-top: 1rem;
+            font-weight: 500;
+        }
+
+        /* 架构图 */
+        .org-section {
+            background: rgba(0, 0, 0, 0.4);
+            border-radius: 2rem;
+            padding: 2rem;
+            margin: 3rem 0;
+            border: 1px solid rgba(0, 255, 255, 0.25);
+        }
+
+        .flex-diagram {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 1rem;
+            margin: 2rem 0;
+        }
+
+        .node {
+            background: #0a1424;
+            border-radius: 28px;
+            padding: 1rem 1.5rem;
+            text-align: center;
+            min-width: 150px;
+            border: 1px solid #2d4b6e;
+        }
+
+        .node.highlight {
+            border-color: #0ff;
+            box-shadow: 0 0 12px rgba(0, 255, 255, 0.2);
+        }
+
+        /* timeline */
+        .quote-block {
+            background: linear-gradient(145deg, #051524, #01050c);
+            padding: 2rem;
+            border-radius: 28px;
+            border-left: 6px solid #0ff;
+            margin: 2rem 0;
+        }
+
+        footer {
+            border-top: 1px solid rgba(0, 255, 255, 0.2);
+            margin-top: 4rem;
+            padding: 2rem 0;
+            text-align: center;
+            color: #5d7188;
+        }
+
+        @media (max-width: 780px) {
+            .navbar {
+                flex-direction: column;
+                gap: 1rem;
+            }
+            .hero h1 {
+                font-size: 2.4rem;
+            }
+            .container {
+                padding: 0 1rem;
+            }
         }
     </style>
 </head>
-<body class="antialiased">
+<body>
+<div class="bg-grid"></div>
+<div class="glow-orb"></div>
+<div class="glow-orb glow-orb2"></div>
 
-    <!-- 动态粒子背景 -->
-    <canvas id="canvas-bg"></canvas>
-
+<div class="container">
     <!-- 导航栏 -->
-    <nav class="fixed w-full z-50 glass border-b border-white/5">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div class="flex items-center justify-between h-16">
-                <div class="flex items-center gap-2">
-                    <div class="w-8 h-8 rounded bg-gradient-to-br from-shudao-primary to-shudao-secondary flex items-center justify-center font-bold text-white">蜀</div>
-                    <span class="font-bold text-xl tracking-wider">SHUDAO <span class="text-shudao-primary">AI</span></span>
-                </div>
-                <div class="hidden md:block">
-                    <div class="ml-10 flex items-baseline space-x-8">
-                        <a href="#strategy" class="hover:text-shudao-primary transition-colors px-3 py-2 rounded-md text-sm font-medium">1+3+N 战略</a>
-                        <a href="#scenarios" class="hover:text-shudao-primary transition-colors px-3 py-2 rounded-md text-sm font-medium">核心场景</a>
-                        <a href="#ecosystem" class="hover:text-shudao-primary transition-colors px-3 py-2 rounded-md text-sm font-medium">资本与生态</a>
-                    </div>
-                </div>
+    <div class="navbar">
+        <div class="logo">
+            <i class="fas fa-brain logo-icon"></i>
+            <div>
+                <h1>蜀道·智驭未来</h1>
+                <span>SHUDAO AI VISION</span>
             </div>
         </div>
-    </nav>
+        <ul class="nav-links">
+            <li><a href="#strategy">战略</a></li>
+            <li><a href="#pillars">五大赛道</a></li>
+            <li><a href="#org">AI委员会</a></li>
+            <li><a href="#deploy">部署计划</a></li>
+        </ul>
+        <button class="btn-outline" id="githubCTA"><i class="fab fa-github"></i> 部署至Cloudflare</button>
+    </div>
 
-    <!-- Hero Section -->
-    <section class="relative min-h-screen flex items-center justify-center pt-16">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center" data-aos="fade-up" data-aos-duration="1000">
-            <div class="inline-block mb-4 px-4 py-1 rounded-full glass border border-shudao-primary/30 text-shudao-primary text-sm font-semibold tracking-wide animate-pulse-slow">
-                面向 2030 · 新质生产力引擎
+    <!-- Hero 主视觉 -->
+    <div class="hero">
+        <div class="badge"><i class="fas fa-microchip"></i> 蜀道集团 · 运营总指挥部 | AI战略2026-2029</div>
+        <h1>AI驱动基础产业<br> <span class="gradient-text">“不造AI，只用AI；只为算账，不为面子”</span></h1>
+        <p>以智慧建造、智慧交通、能源矿山、智慧物流、产融风控为支点，实现三年内累计降本超15亿，核心业务AI渗透率超60%，打造交通强国AI新范式。</p>
+        <div class="stats-grid">
+            <div class="stat-card"><i class="fas fa-chart-line"></i> 累计降本 >15亿/年</div>
+            <div class="stat-card"><i class="fas fa-robot"></i> AI渗透率 ≥60%</div>
+            <div class="stat-card"><i class="fas fa-cloud-upload-alt"></i> 对外输出产品 ≥2个</div>
+        </div>
+        <div><button class="btn-primary" id="scrollToPillars"><i class="fas fa-map-marked-alt"></i> 探索五大赛道</button></div>
+    </div>
+
+    <!-- 五大赛道 -->
+    <div id="pillars">
+        <div class="section-title"><i class="fas fa-tachometer-alt"></i> 核心AI赛道 · 智赋蜀道</div>
+        <div class="pillar-grid">
+            <!-- 赛道1 -->
+            <div class="pillar-card">
+                <div class="card-icon"><i class="fas fa-hard-hat"></i></div>
+                <h3>智慧建造·施工优化</h3>
+                <div class="pillar-meta"><span class="tag"><i class="fas fa-chart-simple"></i> 最高优先级</span><span class="tag"><i class="fas fa-dollar-sign"></i> 年投5-8千万</span></div>
+                <p>AI进度调度 + 视觉工地巡检 + 结构健康诊断 + 拌合站智能控制。预期单个场景降本≥10%。覆盖四川路桥、蜀道建设、藏高公司。</p>
+                <div class="kpi"><i class="fas fa-bullseye"></i> KPI: 安全事故率降低25% · 工期延误减少18%</div>
             </div>
-            <h1 class="text-5xl md:text-7xl font-black mb-6 leading-tight">
-                重塑万亿级交通产业<br>
-                <span class="text-gradient">数智化新范式</span>
-            </h1>
-            <p class="mt-4 max-w-2xl mx-auto text-xl text-gray-400 mb-10">
-                依托 1.65 万亿资产与 600+ 企业矩阵，蜀道集团正以“数据为燃料、场景为牵引”，构建全域智慧交通、智能能矿与数智金融的产业 AI 闭环。
-            </p>
-            <div class="flex flex-col sm:flex-row justify-center gap-4">
-                <a href="#strategy" class="px-8 py-4 rounded-lg bg-gradient-to-r from-shudao-primary to-shudao-secondary text-white font-bold text-lg hover:opacity-90 transition-all shadow-[0_0_20px_rgba(0,212,255,0.3)]">
-                    探索战略规划
-                </a>
-                <a href="#scenarios" class="px-8 py-4 rounded-lg glass glass-hover text-white font-bold text-lg transition-all">
-                    查看落地场景
-                </a>
+            <!-- 赛道2 -->
+            <div class="pillar-card">
+                <div class="card-icon"><i class="fas fa-car-side"></i></div>
+                <h3>智慧交通·运营提效</h3>
+                <div class="pillar-meta"><span class="tag"><i class="fas fa-charging-station"></i> 高ROI</span><span class="tag"><i class="fas fa-road"></i> 川高/成渝</span></div>
+                <p>AI动态收费、事故秒级检测、路面病害巡检、服务区智能调度。试点路段通行效率提升>15%，年预算3-5千万。</p>
+                <div class="kpi"><i class="fas fa-gauge-high"></i> KPI: 拥堵指数↓20% · 养护成本↓12%</div>
             </div>
-            
-            <!-- 滚动提示 -->
-            <div class="absolute bottom-10 left-1/2 transform -translate-x-1/2 animate-bounce">
-                <svg class="w-6 h-6 text-gray-500" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 14l-7 7m0 0l-7-7m7 7V3"></path></svg>
+            <!-- 赛道3 -->
+            <div class="pillar-card">
+                <div class="card-icon"><i class="fas fa-solar-panel"></i></div>
+                <h3>能源矿山·智慧运营</h3>
+                <div class="pillar-meta"><span class="tag"><i class="fas fa-bolt"></i> 第二增长曲线</span><span class="tag"><i class="fas fa-copper"></i> 蜀道装备/宏达</span></div>
+                <p>氢储能AI调度、光伏无人机巡检、矿山边坡预警、“源网荷储”一体化调度。年投入3-5千万，优先服务多龙铜矿及清洁能源基地。</p>
+                <div class="kpi"><i class="fas fa-charging-station"></i> KPI: 电站综合效率↑10% · 矿山预警准确率≥95%</div>
+            </div>
+            <!-- 赛道4 -->
+            <div class="pillar-card">
+                <div class="card-icon"><i class="fas fa-boxes"></i></div>
+                <h3>智慧物流·供应链</h3>
+                <div class="pillar-meta"><span class="tag"><i class="fas fa-truck-fast"></i> 蜀道物流集团</span><span class="tag"><i class="fas fa-warehouse"></i> 数字孪生</span></div>
+                <p>AI仓储规划、运力智能匹配、园区仿真调度。单位面积效率提升>20%，降低货车空驶率，年投入2-3千万。</p>
+                <div class="kpi"><i class="fas fa-cubes"></i> KPI: 仓储利用率↑30% · 物流成本↓8%</div>
+            </div>
+            <!-- 赛道5 -->
+            <div class="pillar-card">
+                <div class="card-icon"><i class="fas fa-chart-pie"></i></div>
+                <h3>产融风控·AI中台</h3>
+                <div class="pillar-meta"><span class="tag"><i class="fas fa-building"></i> 蜀道资本</span><span class="tag"><i class="fas fa-database"></i> 企业级底座</span></div>
+                <p>AI投资风控、合同审查、统一数据中台与模型管理。年投2-4千万，打破数据孤岛，赋能全集团智能决策。</p>
+                <div class="kpi"><i class="fas fa-shield-alt"></i> KPI: 合同风险漏检率<5% · 项目投决效率↑40%</div>
             </div>
         </div>
-    </section>
+    </div>
 
-    <!-- 1+3+N 战略架构 -->
-    <section id="strategy" class="py-24 relative">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div class="text-center mb-16" data-aos="fade-up">
-                <h2 class="text-3xl md:text-4xl font-bold mb-4">"1 + 3 + N" 顶层架构</h2>
-                <p class="text-gray-400">不做通用大模型，做产业AI的超级应用场景提供方</p>
+    <!-- 组织架构 + 关键机制 -->
+    <div id="org">
+        <div class="section-title"><i class="fas fa-users-viewfinder"></i> 组织机制 · AI推进委员会</div>
+        <div class="org-section">
+            <div style="display: flex; justify-content: space-between; flex-wrap: wrap; gap: 2rem;">
+                <div><i class="fas fa-user-tie" style="color:#0ff"></i> <strong>组长：运营总经理</strong><br>直接管理，季度复盘</div>
+                <div><i class="fas fa-building"></i> 产业对接人：<br>四川路桥/川高/蜀道装备/物流集团</div>
+                <div><i class="fas fa-chart-simple"></i> 关键机制：<br>ROI低于阈值 → 关停</div>
+                <div><i class="fas fa-hand-holding-usd"></i> 投资组合：<br>内部研发30% / 外部采购50% / 战投20%</div>
             </div>
+            <div class="flex-diagram" style="margin-top: 2rem;">
+                <div class="node">场景立项<br><span style="font-size:0.7rem">POC限额500w</span></div>
+                <div class="node highlight">AI中台&数据治理</div>
+                <div class="node">业务专家+外部AI结对</div>
+                <div class="node">季度ROI擂台</div>
+            </div>
+            <div><i class="fas fa-chart-line"></i> KPI约束：每个AI项目必须绑定年度可量化收益，杜绝“展示屏式AI”。</div>
+        </div>
+    </div>
 
-            <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
-                <!-- 1 -->
-                <div class="glass glass-hover rounded-2xl p-8 transition-all duration-300" data-aos="fade-up" data-aos-delay="100">
-                    <div class="w-14 h-14 rounded-xl bg-shudao-primary/10 flex items-center justify-center mb-6 text-shudao-primary text-3xl font-black border border-shudao-primary/20">1</div>
-                    <h3 class="text-2xl font-bold mb-3">1 个统一底座</h3>
-                    <p class="text-gray-400 leading-relaxed">
-                        建设“蜀道AI算力与数据中台”。打破600家企业数据孤岛，汇聚交通流、地质、矿产、金融海量高质量数据，构建核心壁垒。
-                    </p>
-                </div>
-                <!-- 3 -->
-                <div class="glass glass-hover rounded-2xl p-8 transition-all duration-300 border-shudao-secondary/30" data-aos="fade-up" data-aos-delay="200">
-                    <div class="w-14 h-14 rounded-xl bg-shudao-secondary/10 flex items-center justify-center mb-6 text-shudao-secondary text-3xl font-black border border-shudao-secondary/20">3</div>
-                    <h3 class="text-2xl font-bold mb-3">3 大产业引擎</h3>
-                    <p class="text-gray-400 leading-relaxed">
-                        聚焦“智慧交通、智能能矿、数智金融”三大主业板块，微调训练行业专属大模型，实现技术与业务的深度耦合。
-                    </p>
-                </div>
-                <!-- N -->
-                <div class="glass glass-hover rounded-2xl p-8 transition-all duration-300" data-aos="fade-up" data-aos-delay="300">
-                    <div class="w-14 h-14 rounded-xl bg-shudao-accent/10 flex items-center justify-center mb-6 text-shudao-accent text-3xl font-black border border-shudao-accent/20">N</div>
-                    <h3 class="text-2xl font-bold mb-3">N 个高价值场景</h3>
-                    <p class="text-gray-400 leading-relaxed">
-                        在投、建、管、养、运、金融全生命周期落地N个AI应用，实现可量化的降本增效与ROI提升。
-                    </p>
-                </div>
+    <!-- 三阶段路线图 & 风险控制 -->
+    <div class="section-title"><i class="fas fa-road"></i> 三阶段跃升路径</div>
+    <div class="pillar-grid" style="grid-template-columns: repeat(3,1fr);">
+        <div class="pillar-card"><i class="fas fa-seedling" style="font-size:2rem"></i><h3>阶段一 · 点状突破</h3><p>2026试点5-8个场景，高速事故检测、工地巡检等，验证ROI并沉淀AI中台基础能力。</p></div>
+        <div class="pillar-card"><i class="fas fa-chart-network" style="font-size:2rem"></i><h3>阶段二 · 规模复制</h3><p>2027规模化部署核心赛道，AI渗透率超40%，打造蜀道AI模型超市，初步对外输出1个SaaS产品。</p></div>
+        <div class="pillar-card"><i class="fas fa-microchip-ai" style="font-size:2rem"></i><h3>阶段三 · 生态赋能</h3><p>2028-2029年实现全产业智能体驱动，2-3款对外赋能产品，累计降本超15亿/年，成为交通基建AI标杆。</p></div>
+    </div>
+
+    <!-- 风险管控 + 一句话策略 -->
+    <div class="quote-block">
+        <i class="fas fa-quote-left" style="font-size: 2rem; opacity: 0.5; margin-right: 12px;"></i>
+        “不造AI，只用AI；不为面子，只为算账。在五个赛道上跑出10个能省1个亿的场景，再谈战略升级。”<br>
+        <div style="margin-top: 1rem;"><strong>—— 蜀道集团运营总经理 战略宣言</strong></div>
+        <div style="margin-top: 1rem; display: flex; gap: 1rem; flex-wrap: wrap;">
+            <span class="tag"><i class="fas fa-shield-virus"></i> 风险规避：先POC后推广</span>
+            <span class="tag"><i class="fas fa-database"></i> 数据治理优先</span>
+            <span class="tag"><i class="fas fa-chart-simple"></i> 量化指标否决制</span>
+        </div>
+    </div>
+
+    <!-- 部署准备+ 控股标的方向 -->
+    <div id="deploy" style="margin: 3rem 0;">
+        <div class="section-title"><i class="fab fa-cloudflare"></i> Git & Cloudflare 就绪 · 科技投资动态</div>
+        <div style="display: flex; flex-wrap: wrap; gap: 2rem; justify-content: space-between;">
+            <div style="flex:1; background: #07152a; border-radius: 2rem; padding: 1.5rem;">
+                <i class="fab fa-github" style="font-size: 2rem;"></i>
+                <h3>一键部署至Cloudflare Pages</h3>
+                <p>代码已包含完整HTML/CSS/JS，推送到GitHub仓库后连接Cloudflare Pages，即刻上线蜀道AI战略仪表板。</p>
+                <button id="deployNowBtn" class="btn-primary" style="margin-top: 1rem;"><i class="fab fa-cloudflare"></i> 模拟部署触发</button>
+            </div>
+            <div style="flex:1; background: #07152a; border-radius: 2rem; padding: 1.5rem;">
+                <i class="fas fa-handshake"></i>
+                <h3>投资并购标的示意</h3>
+                <p>重点布局交通视觉AI、矿山智能感知、能源调度大模型，计划控股或深度绑定2-3家技术型AI公司，2027年形成产业AI护城河。</p>
+                <div class="tag">深度对接：商汤科技交通团队、寒武纪边缘计算、氢能调度初创</div>
             </div>
         </div>
-    </section>
+    </div>
 
-    <!-- 核心场景 -->
-    <section id="scenarios" class="py-24 bg-black/20">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div class="text-center mb-16" data-aos="fade-up">
-                <h2 class="text-3xl md:text-4xl font-bold mb-4">三大核心赋能场景</h2>
-            </div>
+    <footer>
+        <p>© 2026 蜀道集团 智驭未来战略指挥中心 | 数据为基于运营规划的模拟推演 | 坚持“产业+AI”深度落地</p>
+        <p style="margin-top: 10px;"><i class="fas fa-code-branch"></i> 项目已就绪: GitHub + Cloudflare Pages 原生部署 | 版本 1.0</p>
+    </footer>
+</div>
 
-            <div class="space-y-8">
-                <!-- 场景 1 -->
-                <div class="glass rounded-2xl p-8 md:p-12 flex flex-col md:flex-row gap-8 items-center" data-aos="fade-right">
-                    <div class="flex-1">
-                        <div class="text-shudao-primary font-bold mb-2 tracking-widest">综合交通板块</div>
-                        <h3 class="text-3xl font-bold mb-4">全域智慧交通：从“周期修”到“预测修”</h3>
-                        <ul class="space-y-3 text-gray-300">
-                            <li class="flex items-start gap-3">
-                                <span class="text-shudao-primary mt-1">▹</span>
-                                <span><strong>AI辅助勘察设计：</strong> 复杂山区自动生成选线方案，地质灾害风险预测，设计周期缩短30%。</span>
-                            </li>
-                            <li class="flex items-start gap-3">
-                                <span class="text-shudao-primary mt-1">▹</span>
-                                <span><strong>智慧工地与无人施工：</strong> 高海拔恶劣环境下，AI驱动的无人驾驶压路机、摊铺机集群作业。</span>
-                            </li>
-                            <li class="flex items-start gap-3">
-                                <span class="text-shudao-primary mt-1">▹</span>
-                                <span><strong>AI稽核打逃：</strong> 大数据+视觉识别，精准打击“大车小标”、“假冒绿通”，直接挽回通行费损失。</span>
-                            </li>
-                        </ul>
-                    </div>
-                    <div class="flex-1 w-full">
-                        <div class="aspect-video rounded-xl bg-gradient-to-br from-gray-800 to-gray-900 border border-white/10 flex items-center justify-center relative overflow-hidden group">
-                            <div class="absolute inset-0 bg-[url('https://images.unsplash.com/photo-1545558014-8692077e9b5c?q=80&w=1000&auto=format&fit=crop')] bg-cover bg-center opacity-40 group-hover:scale-105 transition-transform duration-700"></div>
-                            <div class="relative z-10 text-center">
-                                <div class="text-4xl mb-2">🛣️</div>
-                                <div class="font-bold">数字孪生路网</div>
-                            </div>
-                        </div>
-                    </div>
-                </div>
+<script>
+    // 平滑滚动
+    document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+        anchor.addEventListener('click', function (e) {
+            e.preventDefault();
+            const targetId = this.getAttribute('href').substring(1);
+            const target = document.getElementById(targetId);
+            if (target) {
+                target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+            }
+        });
+    });
 
-                <!-- 场景 2 -->
-                <div class="glass rounded-2xl p-8 md:p-12 flex flex-col md:flex-row-reverse gap-8 items-center" data-aos="fade-left">
-                    <div class="flex-1">
-                        <div class="text-shudao-secondary font-bold mb-2 tracking-widest">能源矿产板块</div>
-                        <h3 class="text-3xl font-bold mb-4">黑灯矿山与智能微电网</h3>
-                        <ul class="space-y-3 text-gray-300">
-                            <li class="flex items-start gap-3">
-                                <span class="text-shudao-secondary mt-1">▹</span>
-                                <span><strong>5G+AI 无人化矿山：</strong> 部署AI无人驾驶矿卡、智能选矿（机器视觉实时调整参数提高回收率）。</span>
-                            </li>
-                            <li class="flex items-start gap-3">
-                                <span class="text-shudao-secondary mt-1">▹</span>
-                                <span><strong>井下AI安全监控：</strong> 视频分析识别透水、瓦斯异常及人员违规，实现“智能化无人”。</span>
-                            </li>
-                            <li class="flex items-start gap-3">
-                                <span class="text-shudao-secondary mt-1">▹</span>
-                                <span><strong>AI 功率预测：</strong> 结合气象大模型，精准预测水风光发电功率，优化电网调度，减少弃电。</span>
-                            </li>
-                        </ul>
-                    </div>
-                    <div class="flex-1 w-full">
-                        <div class="aspect-video rounded-xl bg-gradient-to-br from-gray-800 to-gray-900 border border-white/10 flex items-center justify-center relative overflow-hidden group">
-                            <div class="absolute inset-0 bg-[url('https://images.unsplash.com/photo-1518390938368-2c5e60c710e8?q=80&w=1000&auto=format&fit=crop')] bg-cover bg-center opacity-40 group-hover:scale-105 transition-transform duration-700"></div>
-                            <div class="relative z-10 text-center">
-                                <div class="text-4xl mb-2">⚡</div>
-                                <div class="font-bold">智能微电网与无人矿卡</div>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </section>
+    const scrollBtn = document.getElementById('scrollToPillars');
+    if(scrollBtn) {
+        scrollBtn.addEventListener('click', () => {
+            document.getElementById('pillars').scrollIntoView({ behavior: 'smooth' });
+        });
+    }
 
-    <!-- 资本与生态 -->
-    <section id="ecosystem" class="py-24">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
-            <h2 class="text-3xl md:text-4xl font-bold mb-12" data-aos="fade-up">资本运作与生态布局</h2>
-            
-            <div class="grid grid-cols-2 md:grid-cols-5 gap-6 mb-16" data-aos="fade-up" data-aos-delay="100">
-                <div class="glass p-6 rounded-xl hover:bg-white/5 transition-colors">
-                    <div class="text-shudao-primary font-bold text-lg mb-1">四川路桥</div>
-                    <div class="text-xs text-gray-500">600039.SH</div>
-                    <div class="text-sm text-gray-400 mt-2">数智建造主力</div>
-                </div>
-                <div class="glass p-6 rounded-xl hover:bg-white/5 transition-colors">
-                    <div class="text-shudao-primary font-bold text-lg mb-1">四川成渝</div>
-                    <div class="text-xs text-gray-500">601107.SH</div>
-                    <div class="text-sm text-gray-400 mt-2">核心路产运营</div>
-                </div>
-                <div class="glass p-6 rounded-xl hover:bg-white/5 transition-colors">
-                    <div class="text-shudao-primary font-bold text-lg mb-1">蜀道装备</div>
-                    <div class="text-xs text-gray-500">300540.SZ</div>
-                    <div class="text-sm text-gray-400 mt-2">AI+清洁能源装备</div>
-                </div>
-                <div class="glass p-6 rounded-xl hover:bg-white/5 transition-colors">
-                    <div class="text-shudao-primary font-bold text-lg mb-1">宏达股份</div>
-                    <div class="text-xs text-gray-500">600331.SH</div>
-                    <div class="text-sm text-gray-400 mt-2">有色金属与化工</div>
-                </div>
-                <div class="glass p-6 rounded-xl hover:bg-white/5 transition-colors">
-                    <div class="text-shudao-primary font-bold text-lg mb-1">新筑股份</div>
-                    <div class="text-xs text-gray-500">002480.SZ</div>
-                    <div class="text-sm text-gray-400 mt-2">轨道交通智能系统</div>
-                </div>
-            </div>
+    // 模拟Github + Cloudflare 部署流程弹出提示 (符合真实部署教程)
+    const githubBtn = document.getElementById('githubCTA');
+    const deployNow = document.getElementById('deployNowBtn');
 
-            <div class="glass rounded-2xl p-8 md:p-12 max-w-4xl mx-auto" data-aos="zoom-in">
-                <h3 class="text-2xl font-bold mb-4">设立“蜀道交通AI产业基金”</h3>
-                <p class="text-gray-400 mb-6">
-                    依托蜀道资本，不盲目追求控股，而是参股投资国内优秀的AI视觉、自动驾驶、具身智能初创企业。<br>
-                    <span class="text-shudao-accent font-semibold">用蜀道的“场景和数据”换取初创企业的“技术和团队”</span>，形成产业生态闭环。
-                </p>
-                <button class="px-6 py-3 rounded-lg bg-white/10 hover:bg-white/20 text-white font-semibold transition-all border border-white/10">
-                    下载完整战略规划书 (PDF)
-                </button>
-            </div>
-        </div>
-    </section>
+    function showDeployMessage() {
+        alert("✅ 部署就绪指南：\n1. 将本页面代码保存为 index.html 并推送到 GitHub 仓库。\n2. 登录 Cloudflare Pages → 连接 GitHub → 选择仓库 → 保持默认构建设置。\n3. 点击「保存并部署」，30秒后即可获得公网链接：https://你的项目.pages.dev\n\n蜀道AI战略官网即刻全球分发！");
+    }
 
-    <!-- Footer -->
-    <footer class="border-t border-white/5 py-12 bg-black/40">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col md:flex-row justify-between items-center gap-4">
-            <div class="flex items-center gap-2">
-                <div class="w-6 h-6 rounded bg-gradient-to-br from-shudao-primary to-shudao-secondary flex items-center justify-center font-bold text-white text-xs">蜀</div>
-                <span class="font-bold text-gray-300">蜀
+    githubBtn.addEventListener('click', showDeployMessage);
+    if(deployNow) deployNow.addEventListener('click', showDeployMessage);
+
+    // 动态控制台输出战略标语
+    console.log("%c蜀道集团 AI战略启动 | 降本增效·智驭未来", "color: #0ff; font-size: 16px; font-weight: bold;");
+    console.log("五大赛道：智慧建造 | 智慧交通 | 能源矿山 | 智慧物流 | 产融风控");
+    console.log("部署目标：Cloudflare Pages | GitHub 时代基建AI先锋");
+</script>
+</body>
+</html>
