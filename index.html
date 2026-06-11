@@ -1,0 +1,299 @@
+<!DOCTYPE html>
+<html lang="zh-CN" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>蜀道数智大脑 | Shudao AI Brain</title>
+    <meta name="description" content="蜀道集团AI发展战略规划展示 - 重塑万亿级交通产业新范式">
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- AOS Animation Library -->
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@300;400;700;900&display=swap" rel="stylesheet">
+    
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['"Noto Sans SC"', 'sans-serif'],
+                    },
+                    colors: {
+                        shudao: {
+                            dark: '#0B0F19',
+                            primary: '#00D4FF',
+                            secondary: '#7000FF',
+                            accent: '#00FF94'
+                        }
+                    },
+                    animation: {
+                        'pulse-slow': 'pulse 4s cubic-bezier(0.4, 0, 0.6, 1) infinite',
+                        'float': 'float 6s ease-in-out infinite',
+                    },
+                    keyframes: {
+                        float: {
+                            '0%, 100%': { transform: 'translateY(0)' },
+                            '50%': { transform: 'translateY(-20px)' },
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    
+    <style>
+        body {
+            background-color: #0B0F19;
+            color: #E2E8F0;
+            overflow-x: hidden;
+        }
+        /* 玻璃拟态效果 */
+        .glass {
+            background: rgba(255, 255, 255, 0.03);
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.05);
+        }
+        .glass-hover:hover {
+            background: rgba(255, 255, 255, 0.08);
+            border: 1px solid rgba(0, 212, 255, 0.3);
+            box-shadow: 0 0 20px rgba(0, 212, 255, 0.15);
+        }
+        /* 文字渐变 */
+        .text-gradient {
+            background: linear-gradient(135deg, #00D4FF 0%, #7000FF 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+        /* Canvas 背景 */
+        #canvas-bg {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -1;
+            opacity: 0.6;
+        }
+        .glow-point {
+            box-shadow: 0 0 15px #00D4FF;
+        }
+    </style>
+</head>
+<body class="antialiased">
+
+    <!-- 动态粒子背景 -->
+    <canvas id="canvas-bg"></canvas>
+
+    <!-- 导航栏 -->
+    <nav class="fixed w-full z-50 glass border-b border-white/5">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-16">
+                <div class="flex items-center gap-2">
+                    <div class="w-8 h-8 rounded bg-gradient-to-br from-shudao-primary to-shudao-secondary flex items-center justify-center font-bold text-white">蜀</div>
+                    <span class="font-bold text-xl tracking-wider">SHUDAO <span class="text-shudao-primary">AI</span></span>
+                </div>
+                <div class="hidden md:block">
+                    <div class="ml-10 flex items-baseline space-x-8">
+                        <a href="#strategy" class="hover:text-shudao-primary transition-colors px-3 py-2 rounded-md text-sm font-medium">1+3+N 战略</a>
+                        <a href="#scenarios" class="hover:text-shudao-primary transition-colors px-3 py-2 rounded-md text-sm font-medium">核心场景</a>
+                        <a href="#ecosystem" class="hover:text-shudao-primary transition-colors px-3 py-2 rounded-md text-sm font-medium">资本与生态</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="relative min-h-screen flex items-center justify-center pt-16">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center" data-aos="fade-up" data-aos-duration="1000">
+            <div class="inline-block mb-4 px-4 py-1 rounded-full glass border border-shudao-primary/30 text-shudao-primary text-sm font-semibold tracking-wide animate-pulse-slow">
+                面向 2030 · 新质生产力引擎
+            </div>
+            <h1 class="text-5xl md:text-7xl font-black mb-6 leading-tight">
+                重塑万亿级交通产业<br>
+                <span class="text-gradient">数智化新范式</span>
+            </h1>
+            <p class="mt-4 max-w-2xl mx-auto text-xl text-gray-400 mb-10">
+                依托 1.65 万亿资产与 600+ 企业矩阵，蜀道集团正以“数据为燃料、场景为牵引”，构建全域智慧交通、智能能矿与数智金融的产业 AI 闭环。
+            </p>
+            <div class="flex flex-col sm:flex-row justify-center gap-4">
+                <a href="#strategy" class="px-8 py-4 rounded-lg bg-gradient-to-r from-shudao-primary to-shudao-secondary text-white font-bold text-lg hover:opacity-90 transition-all shadow-[0_0_20px_rgba(0,212,255,0.3)]">
+                    探索战略规划
+                </a>
+                <a href="#scenarios" class="px-8 py-4 rounded-lg glass glass-hover text-white font-bold text-lg transition-all">
+                    查看落地场景
+                </a>
+            </div>
+            
+            <!-- 滚动提示 -->
+            <div class="absolute bottom-10 left-1/2 transform -translate-x-1/2 animate-bounce">
+                <svg class="w-6 h-6 text-gray-500" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 14l-7 7m0 0l-7-7m7 7V3"></path></svg>
+            </div>
+        </div>
+    </section>
+
+    <!-- 1+3+N 战略架构 -->
+    <section id="strategy" class="py-24 relative">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-16" data-aos="fade-up">
+                <h2 class="text-3xl md:text-4xl font-bold mb-4">"1 + 3 + N" 顶层架构</h2>
+                <p class="text-gray-400">不做通用大模型，做产业AI的超级应用场景提供方</p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                <!-- 1 -->
+                <div class="glass glass-hover rounded-2xl p-8 transition-all duration-300" data-aos="fade-up" data-aos-delay="100">
+                    <div class="w-14 h-14 rounded-xl bg-shudao-primary/10 flex items-center justify-center mb-6 text-shudao-primary text-3xl font-black border border-shudao-primary/20">1</div>
+                    <h3 class="text-2xl font-bold mb-3">1 个统一底座</h3>
+                    <p class="text-gray-400 leading-relaxed">
+                        建设“蜀道AI算力与数据中台”。打破600家企业数据孤岛，汇聚交通流、地质、矿产、金融海量高质量数据，构建核心壁垒。
+                    </p>
+                </div>
+                <!-- 3 -->
+                <div class="glass glass-hover rounded-2xl p-8 transition-all duration-300 border-shudao-secondary/30" data-aos="fade-up" data-aos-delay="200">
+                    <div class="w-14 h-14 rounded-xl bg-shudao-secondary/10 flex items-center justify-center mb-6 text-shudao-secondary text-3xl font-black border border-shudao-secondary/20">3</div>
+                    <h3 class="text-2xl font-bold mb-3">3 大产业引擎</h3>
+                    <p class="text-gray-400 leading-relaxed">
+                        聚焦“智慧交通、智能能矿、数智金融”三大主业板块，微调训练行业专属大模型，实现技术与业务的深度耦合。
+                    </p>
+                </div>
+                <!-- N -->
+                <div class="glass glass-hover rounded-2xl p-8 transition-all duration-300" data-aos="fade-up" data-aos-delay="300">
+                    <div class="w-14 h-14 rounded-xl bg-shudao-accent/10 flex items-center justify-center mb-6 text-shudao-accent text-3xl font-black border border-shudao-accent/20">N</div>
+                    <h3 class="text-2xl font-bold mb-3">N 个高价值场景</h3>
+                    <p class="text-gray-400 leading-relaxed">
+                        在投、建、管、养、运、金融全生命周期落地N个AI应用，实现可量化的降本增效与ROI提升。
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 核心场景 -->
+    <section id="scenarios" class="py-24 bg-black/20">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-16" data-aos="fade-up">
+                <h2 class="text-3xl md:text-4xl font-bold mb-4">三大核心赋能场景</h2>
+            </div>
+
+            <div class="space-y-8">
+                <!-- 场景 1 -->
+                <div class="glass rounded-2xl p-8 md:p-12 flex flex-col md:flex-row gap-8 items-center" data-aos="fade-right">
+                    <div class="flex-1">
+                        <div class="text-shudao-primary font-bold mb-2 tracking-widest">综合交通板块</div>
+                        <h3 class="text-3xl font-bold mb-4">全域智慧交通：从“周期修”到“预测修”</h3>
+                        <ul class="space-y-3 text-gray-300">
+                            <li class="flex items-start gap-3">
+                                <span class="text-shudao-primary mt-1">▹</span>
+                                <span><strong>AI辅助勘察设计：</strong> 复杂山区自动生成选线方案，地质灾害风险预测，设计周期缩短30%。</span>
+                            </li>
+                            <li class="flex items-start gap-3">
+                                <span class="text-shudao-primary mt-1">▹</span>
+                                <span><strong>智慧工地与无人施工：</strong> 高海拔恶劣环境下，AI驱动的无人驾驶压路机、摊铺机集群作业。</span>
+                            </li>
+                            <li class="flex items-start gap-3">
+                                <span class="text-shudao-primary mt-1">▹</span>
+                                <span><strong>AI稽核打逃：</strong> 大数据+视觉识别，精准打击“大车小标”、“假冒绿通”，直接挽回通行费损失。</span>
+                            </li>
+                        </ul>
+                    </div>
+                    <div class="flex-1 w-full">
+                        <div class="aspect-video rounded-xl bg-gradient-to-br from-gray-800 to-gray-900 border border-white/10 flex items-center justify-center relative overflow-hidden group">
+                            <div class="absolute inset-0 bg-[url('https://images.unsplash.com/photo-1545558014-8692077e9b5c?q=80&w=1000&auto=format&fit=crop')] bg-cover bg-center opacity-40 group-hover:scale-105 transition-transform duration-700"></div>
+                            <div class="relative z-10 text-center">
+                                <div class="text-4xl mb-2">🛣️</div>
+                                <div class="font-bold">数字孪生路网</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 场景 2 -->
+                <div class="glass rounded-2xl p-8 md:p-12 flex flex-col md:flex-row-reverse gap-8 items-center" data-aos="fade-left">
+                    <div class="flex-1">
+                        <div class="text-shudao-secondary font-bold mb-2 tracking-widest">能源矿产板块</div>
+                        <h3 class="text-3xl font-bold mb-4">黑灯矿山与智能微电网</h3>
+                        <ul class="space-y-3 text-gray-300">
+                            <li class="flex items-start gap-3">
+                                <span class="text-shudao-secondary mt-1">▹</span>
+                                <span><strong>5G+AI 无人化矿山：</strong> 部署AI无人驾驶矿卡、智能选矿（机器视觉实时调整参数提高回收率）。</span>
+                            </li>
+                            <li class="flex items-start gap-3">
+                                <span class="text-shudao-secondary mt-1">▹</span>
+                                <span><strong>井下AI安全监控：</strong> 视频分析识别透水、瓦斯异常及人员违规，实现“智能化无人”。</span>
+                            </li>
+                            <li class="flex items-start gap-3">
+                                <span class="text-shudao-secondary mt-1">▹</span>
+                                <span><strong>AI 功率预测：</strong> 结合气象大模型，精准预测水风光发电功率，优化电网调度，减少弃电。</span>
+                            </li>
+                        </ul>
+                    </div>
+                    <div class="flex-1 w-full">
+                        <div class="aspect-video rounded-xl bg-gradient-to-br from-gray-800 to-gray-900 border border-white/10 flex items-center justify-center relative overflow-hidden group">
+                            <div class="absolute inset-0 bg-[url('https://images.unsplash.com/photo-1518390938368-2c5e60c710e8?q=80&w=1000&auto=format&fit=crop')] bg-cover bg-center opacity-40 group-hover:scale-105 transition-transform duration-700"></div>
+                            <div class="relative z-10 text-center">
+                                <div class="text-4xl mb-2">⚡</div>
+                                <div class="font-bold">智能微电网与无人矿卡</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 资本与生态 -->
+    <section id="ecosystem" class="py-24">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+            <h2 class="text-3xl md:text-4xl font-bold mb-12" data-aos="fade-up">资本运作与生态布局</h2>
+            
+            <div class="grid grid-cols-2 md:grid-cols-5 gap-6 mb-16" data-aos="fade-up" data-aos-delay="100">
+                <div class="glass p-6 rounded-xl hover:bg-white/5 transition-colors">
+                    <div class="text-shudao-primary font-bold text-lg mb-1">四川路桥</div>
+                    <div class="text-xs text-gray-500">600039.SH</div>
+                    <div class="text-sm text-gray-400 mt-2">数智建造主力</div>
+                </div>
+                <div class="glass p-6 rounded-xl hover:bg-white/5 transition-colors">
+                    <div class="text-shudao-primary font-bold text-lg mb-1">四川成渝</div>
+                    <div class="text-xs text-gray-500">601107.SH</div>
+                    <div class="text-sm text-gray-400 mt-2">核心路产运营</div>
+                </div>
+                <div class="glass p-6 rounded-xl hover:bg-white/5 transition-colors">
+                    <div class="text-shudao-primary font-bold text-lg mb-1">蜀道装备</div>
+                    <div class="text-xs text-gray-500">300540.SZ</div>
+                    <div class="text-sm text-gray-400 mt-2">AI+清洁能源装备</div>
+                </div>
+                <div class="glass p-6 rounded-xl hover:bg-white/5 transition-colors">
+                    <div class="text-shudao-primary font-bold text-lg mb-1">宏达股份</div>
+                    <div class="text-xs text-gray-500">600331.SH</div>
+                    <div class="text-sm text-gray-400 mt-2">有色金属与化工</div>
+                </div>
+                <div class="glass p-6 rounded-xl hover:bg-white/5 transition-colors">
+                    <div class="text-shudao-primary font-bold text-lg mb-1">新筑股份</div>
+                    <div class="text-xs text-gray-500">002480.SZ</div>
+                    <div class="text-sm text-gray-400 mt-2">轨道交通智能系统</div>
+                </div>
+            </div>
+
+            <div class="glass rounded-2xl p-8 md:p-12 max-w-4xl mx-auto" data-aos="zoom-in">
+                <h3 class="text-2xl font-bold mb-4">设立“蜀道交通AI产业基金”</h3>
+                <p class="text-gray-400 mb-6">
+                    依托蜀道资本，不盲目追求控股，而是参股投资国内优秀的AI视觉、自动驾驶、具身智能初创企业。<br>
+                    <span class="text-shudao-accent font-semibold">用蜀道的“场景和数据”换取初创企业的“技术和团队”</span>，形成产业生态闭环。
+                </p>
+                <button class="px-6 py-3 rounded-lg bg-white/10 hover:bg-white/20 text-white font-semibold transition-all border border-white/10">
+                    下载完整战略规划书 (PDF)
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="border-t border-white/5 py-12 bg-black/40">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col md:flex-row justify-between items-center gap-4">
+            <div class="flex items-center gap-2">
+                <div class="w-6 h-6 rounded bg-gradient-to-br from-shudao-primary to-shudao-secondary flex items-center justify-center font-bold text-white text-xs">蜀</div>
+                <span class="font-bold text-gray-300">蜀
