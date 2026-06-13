@@ -1,313 +1,397 @@
 <!DOCTYPE html>
-<html lang="zh-CN">
+<html lang="zh-CN" class="scroll-smooth">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>14中枢大厅 - 蜀道招采万能雷达</title>
-    <script src="https://cdn.jsdelivr.net/npm/vue@2.6.14/dist/vue.js"></script>
-    <script src="https://cdn.jsdelivr.net/npm/axios/dist/axios.min.js"></script>
+    <title>蜀道数智大脑 | Shudao AI Brain</title>
+    <meta name="description" content="蜀道集团AI发展战略规划展示 - 重塑万亿级交通产业新范式">
+    
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@300;400;700;900&display=swap" rel="stylesheet">
+    
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['"Noto Sans SC"', 'sans-serif'],
+                    },
+                    colors: {
+                        shudao: {
+                            dark: '#0B0F19',
+                            primary: '#00D4FF',
+                            secondary: '#7000FF',
+                            accent: '#00FF94'
+                        }
+                    },
+                    animation: {
+                        'pulse-slow': 'pulse 4s cubic-bezier(0.4, 0, 0.6, 1) infinite',
+                        'float': 'float 6s ease-in-out infinite',
+                    },
+                    keyframes: {
+                        float: {
+                            '0%, 100%': { transform: 'translateY(0)' },
+                            '50%': { transform: 'translateY(-20px)' },
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    
     <style>
-        /* ========================================================
-           🌌 第一部分：百分百全通幅弹性流式底盘
-           ======================================================== */
-        * { box-sizing: border-box; margin: 0; padding: 0; }
-        
-        html, body { background: #04060b; color: #8e9cae; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; -webkit-font-smoothing: antialiased; min-height: 100%; overflow-x: hidden !important; overflow-y: auto !important; }
-        [v-cloak] { display: none !important; }
-        
-        #app { display: flex; flex-direction: column; min-height: 100vh; width: 100vw; }
-        
-        /* 极致精细顶舱线 */
-        .header { height: 50px; background: #080d16; border-bottom: 1px solid rgba(59, 130, 246, 0.08); display: flex; align-items: center; justify-content: space-between; padding: 0 20px; box-shadow: 0 4px 20px rgba(0, 0, 0, 0.6); position: fixed; top: 0; left: 0; width: 100vw; z-index: 1000; }
-        .logo-area { display: flex; align-items: center; gap: 14px; }
-        .logo-text { font-size: 14px; font-weight: 900; color: #ffffff; letter-spacing: 1.5px; white-space: nowrap; }
-        
-        /* 🌟 【特权醒目并网纽带】：霓虹高亮核心外部直达控制台按钮 */
-        .gate-link-btn { display: inline-flex; align-items: center; padding: 5px 12px; font-size: 11px; font-weight: bold; border-radius: 4px; text-decoration: none; transition: all 0.2s ease; cursor: pointer; border: 1px solid transparent; white-space: nowrap; }
-        /* 邮件系统直达入口：高能科技蓝 */
-        .btn-gate-mail { background: rgba(37, 99, 235, 0.15); border-color: rgba(37, 99, 235, 0.4); color: #3b82f6; box-shadow: inset 0 0 10px rgba(59, 130, 246, 0.1); }
-        .btn-gate-mail:hover { background: #2563eb; color: #ffffff; box-shadow: 0 0 15px rgba(37, 99, 235, 0.5); transform: translateY(-0.5px); }
-        /* 原始招采网直达入口：硬核工业金 */
-        .btn-gate-source { background: rgba(217, 119, 6, 0.15); border-color: rgba(217, 119, 6, 0.4); color: #f59e0b; box-shadow: inset 0 0 10px rgba(245, 158, 11, 0.1); }
-        .btn-gate-source:hover { background: #d97706; color: #ffffff; box-shadow: 0 0 15px rgba(217, 119, 6, 0.5); transform: translateY(-0.5px); }
-
-        /* 中央万能雷达搜索框 */
-        .search-center-deck { width: 380px; }
-        .search-radar-input { width: 100%; padding: 7px 16px; background: #020408; border: 1px solid rgba(59, 130, 246, 0.15); border-radius: 6px; color: #ffffff; font-size: 11px; outline: none; text-align: center; }
-        .search-radar-input:focus { border-color: #3b82f6; background: #060a14; box-shadow: 0 0 15px rgba(59, 130, 246, 0.2); }
-        
-        .user-panel-info { font-size: 11px; color:#475569; display: flex; align-items: center; gap: 12px; }
-        
-        /* 主体布局舱 */
-        .main-container { display: flex; flex: 1; width: 100vw; margin-top: 50px; min-height: calc(100vh - 50px); }
-        
-        /* Left 极窄边侧舱 */
-        .sidebar-left { width: 12%; background: #05080e; border-right: 1px solid rgba(255, 255, 255, 0.02); padding: 12px; display: flex; flex-direction: column; gap: 14px; position: fixed; top: 50px; left: 0; height: calc(100vh - 50px); overflow-y: auto; z-index: 900; }
-        .section-title { font-size: 10px; font-weight: 800; color: #3b82f6; text-transform: uppercase; letter-spacing: 1px; border-left: 2px solid #3b82f6; padding-left: 6px; }
-        .card-panel { background: rgba(10, 16, 26, 0.8); border: 1px solid rgba(59, 130, 246, 0.05); border-radius: 4px; padding: 8px; }
-        .form-label { display: block; font-size: 10px; color: #334155; margin-bottom: 4px; font-weight: bold; }
-        .textarea-custom { width: 100%; height: 42px; background: #010204; border: 1px solid rgba(255, 255, 255, 0.04); border-radius: 3px; color: #ffffff; padding: 4px; font-size: 11px; outline: none; resize: none; }
-        
-        .btn-blue { width: 100%; padding: 6px; background: #2563eb; color: white; border: none; border-radius: 3px; font-size: 11px; font-weight: bold; cursor: pointer; }
-        .btn-trigger { width: 100%; padding: 8px; background: #991b1b; color: white; border: none; border-radius: 3px; font-size: 11px; font-weight: bold; cursor: pointer; }
-        .log-box { font-family: monospace; font-size: 9px; color: #10b981; background: #010204; padding: 6px; border-radius: 2px; height: 110px; overflow-y: auto; }
-
-        /* ========================================================
-           🖥️ 第二部分：【百分百弹性自适应】1 列宽幅大通栏主大厅布局
-           ======================================================== */
-        .matrix-main-scroller { flex: 1; margin-left: 12%; overflow-y: auto; min-height: 100%; display: flex; justify-content: center; background: #030509; width: 88%; }
-        .content-matrix-deck { width: 100%; display: grid; grid-template-columns: repeat(1, 1fr); gap: 14px; padding: 16px; align-content: start; }
-        
-        /* 全通幅方舱 */
-        .matrix-cell-vault { background: #0c1220; border: 1px solid rgba(59, 130, 246, 0.08); border-radius: 6px; display: flex; flex-direction: column; box-shadow: 0 4px 20px rgba(0,0,0,0.3); width: 100%; }
-        
-        /* 方舱头部 */
-        .vault-header { padding: 12px 16px; background: #11192c; display: flex; align-items: center; justify-content: space-between; border-bottom: 1px solid rgba(255,255,255,0.01); }
-        .vault-text { font-size: 12.5px; font-weight: 900; color: #ffffff; letter-spacing: 0.5px; }
-        
-        .vault-action-deck { display: flex; align-items: center; gap: 12px; }
-        
-        .sub-toggle-btn { background: rgba(255,255,255,0.02); border: 1px solid rgba(59, 130, 246, 0.25); color: #3b82f6; font-size: 10px; font-weight: bold; padding: 3px 12px; border-radius: 4px; cursor: pointer; transition: all 0.15s ease; }
-        .sub-toggle-btn.is-active { background: linear-gradient(135deg, #10b981 0%, #059669 100%); border-color: #10b981; color: white; box-shadow: 0 0 10px rgba(16,185,129,0.35); }
-        
-        .vault-more-link { font-size: 11.5px; color: #3b82f6; text-decoration: none; cursor: pointer; font-weight: bold; }
-        .vault-more-link:hover { text-decoration: underline; color: #60a5fa; }
-        
-        .vault-scroll-stream { padding: 12px 16px; display: flex; flex-direction: column !important; gap: 6px; background: rgba(13,21,37,0.15); width: 100%; }
-        
-        /* 终极自适应对账卡片 */
-        .tender-strip-card { display: flex !important; flex-direction: row !important; width: 100%; background: rgba(255, 255, 255, 0.005); border-bottom: 1px dashed rgba(255,255,255,0.03); padding: 9px 4px; align-items: flex-start !important; justify-content: space-between; gap: 32px; }
-        .tender-strip-card:hover { background: rgba(59,130,246,0.04); }
-        
-        /* 智能双行呼吸折行 */
-        .tender-title-txt { font-size: 13px; font-weight: 600; color: #cbd5e1; line-height: 1.5; cursor: pointer; flex: 1; min-width: 0; text-align: left; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; white-space: normal !important; }
-        .tender-title-txt:hover { color: #3b82f6; text-decoration: underline; }
-        
-        /* 右侧原始发布时间 */
-        .tender-date-tag { font-size: 12px; color: #64748b; font-family: monospace; font-weight: bold; white-space: nowrap; flex-shrink: 0; text-align: right; margin-top: 2px; }
-        
-        .placeholder-txt { text-align: center; padding: 30px 0; color: #1a2336; font-size: 12px; font-style: italic; }
-
-        /* 二级全量瀑布历史画廊 */
-        .matrix-exclusive-gallery { width: 87%; margin-left: 13%; background: #060913; padding: 24px; display: flex; flex-direction: column; min-height: 100%; }
-        .gallery-top-nav { display: flex; align-items: center; justify-content: space-between; border-bottom: 1px solid rgba(59,130,246,0.15); padding-bottom: 12px; margin-bottom: 16px; width: 100%; }
-        .btn-back-hub { padding: 6px 16px; background: #1e293b; color: #cbd5e1; font-size: 11.5px; border-radius: 4px; cursor: pointer; border: none; font-weight: bold; }
-        .gallery-title-main { font-size: 16px; font-weight: 900; color: white; }
-        .gallery-scroll-container { display: flex; flex-direction: column; gap: 6px; width: 100%; }
-        .gallery-tender-row { background: #0c1220; border: 1px solid rgba(59, 130, 246, 0.06); padding: 12px 20px; border-radius: 4px; display: flex; align-items: flex-start; justify-content: space-between; gap: 32px; }
-        .gallery-tender-title { font-size: 13.5px; font-weight: 700; color: #f1f5f9; cursor: pointer; flex: 1; min-width: 0; line-height: 1.5; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; white-space: normal !important; }
+        body {
+            background-color: #0B0F19;
+            color: #E2E8F0;
+            overflow-x: hidden;
+        }
+        /* 玻璃拟态效果 */
+        .glass {
+            background: rgba(255, 255, 255, 0.03);
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.05);
+        }
+        .glass-hover:hover {
+            background: rgba(255, 255, 255, 0.08);
+            border: 1px solid rgba(0, 212, 255, 0.3);
+            box-shadow: 0 0 20px rgba(0, 212, 255, 0.15);
+        }
+        /* 文字渐变 */
+        .text-gradient {
+            background: linear-gradient(135deg, #00D4FF 0%, #7000FF 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+        /* Canvas 背景 */
+        #canvas-bg {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -1;
+            opacity: 0.6;
+        }
+        .glow-point {
+            box-shadow: 0 0 15px #00D4FF;
+        }
     </style>
 </head>
-<body>
-<div id="app" v-cloak>
-    <div class="header">
-        <div class="logo-area">
-            <span class="logo-text">SHUDAO.MATRIX 2026</span>
-            <a href="https://mail.shudao.ai" target="_blank" class="gate-link-btn btn-gate-mail">📬 邮件中枢直达</a>
-            <a href="https://zb.shudaojt.com" target="_blank" class="gate-link-btn btn-gate-source">🌐 蜀道招采官源</a>
-        </div>
-        
-        <div class="search-center-deck">
-            <input type="text" v-model="searchQuery" class="search-radar-input" placeholder="输入搜索词，14大垂直细分行业即时跨栏交叉检索对账...">
-        </div>
-        
-        <div class="user-panel-info">
-            <template v-if="username">
-                👤 授权凭证: <strong style="color:#ffffff;">{{ username }}</strong>
-                <span style="color:rgba(255,255,255,0.05); margin:0 4px;">|</span>
-                <button @click="logout" style="background:none; border:none; color:#3b82f6; cursor:pointer; font-weight:bold;">退出</button>
-            </template>
-            <template v-else>
-                <a href="/zb_login.html" style="color: #3b82f6; text-decoration: none; font-weight: bold;">🔑 凭证登录</a>
-            </template>
-        </div>
-    </div>
+<body class="antialiased">
 
-    <div class="main-container">
-        <div class="sidebar-left">
-            <div>
-                <div class="section-title">高频雷达引爆</div>
-                <div class="card-panel" style="margin-top:6px;">
-                    <button @click="forceTriggerRadar" class="btn-trigger" :disabled="!username">🚀 突击对账</button>
+    <canvas id="canvas-bg"></canvas>
+
+    <nav class="fixed w-full z-50 glass border-b border-white/5">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-16">
+                <div class="flex items-center gap-2">
+                    <div class="w-8 h-8 rounded bg-gradient-to-br from-shudao-primary to-shudao-secondary flex items-center justify-center font-bold text-white">蜀</div>
+                    <span class="font-bold text-xl tracking-wider">SHUDAO <span class="text-shudao-primary">AI</span></span>
                 </div>
-            </div>
-
-            <div>
-                <div class="section-title">附加过滤词锁</div>
-                <div class="card-panel" style="margin-top:6px;">
-                    <template v-if="username">
-                        <div style="margin-bottom:8px;">
-                            <label class="form-label">🎯 包含词 (逗号隔开)</label>
-                            <textarea v-model="subscription.keywords" class="textarea-custom" placeholder="选填"></textarea>
-                        </div>
-                        <div style="margin-bottom:6px;">
-                            <label class="form-label">❌ 排除词</label>
-                            <textarea v-model="subscription.exclude_keywords" class="textarea-custom" placeholder="选填"></textarea>
-                        </div>
-                        <button @click="saveSubscriptionDirect" class="btn-blue">🔒 锁死策略全局词</button>
-                    </template>
-                    <div v-else style="font-size:10px; text-align:center; color:#1c2535;">开锁后配置额外过滤词</div>
-                </div>
-            </div>
-
-            <div style="flex: 1; display: flex; flex-direction: column;">
-                <div class="section-title">动态对账日志</div>
-                <div class="log-box" style="margin-top:6px; flex: 1;">
-                    <div v-for="log in logs">{{ log }}</div>
+                <div class="hidden md:flex items-center space-x-6">
+                    <div class="flex space-x-4">
+                        <a href="#strategy" class="hover:text-shudao-primary transition-colors px-2 py-2 text-sm font-medium">1+3+N 战略</a>
+                        <a href="#scenarios" class="hover:text-shudao-primary transition-colors px-2 py-2 text-sm font-medium">核心场景</a>
+                        <a href="#radar-panel" class="text-shudao-accent hover:underline transition-all px-2 py-2 text-sm font-bold">⚡ 雷达控制台</a>
+                        <a href="#ecosystem" class="hover:text-shudao-primary transition-colors px-2 py-2 text-sm font-medium">资本与生态</a>
+                    </div>
+                    <div class="h-4 w-[1px] bg-white/10"></div>
+                    <div class="flex gap-2">
+                        <a href="https://zb.shudao.ai" target="_blank" class="px-3 py-1.5 rounded text-xs font-bold border border-shudao-primary/30 text-shudao-primary bg-shudao-primary/10 hover:bg-shudao-primary hover:text-black transition-all">数据大厅</a>
+                        <a href="https://mail.shudao.ai" target="_blank" class="px-3 py-1.5 rounded text-xs font-bold border border-shudao-accent/30 text-shudao-accent bg-shudao-accent/10 hover:bg-shudao-accent hover:text-black transition-all">邮件中枢</a>
+                    </div>
                 </div>
             </div>
         </div>
+    </nav>
 
-        <div class="matrix-main-scroller" v-if="!activeGalleryCategory">
-            <div class="content-matrix-deck">
-                <div v-for="(label, key) in catMapping" :key="key" class="matrix-cell-vault">
-                    <div class="vault-header">
-                        <div class="vault-title-pack"><span class="vault-text">📁 {{ label }}</span></div>
-                        
-                        <div class="vault-action-deck">
-                            <button 
-                                v-if="username"
-                                @click="toggleCategoryCategorySubscription(key)"
-                                :class="['sub-toggle-btn', subscription.selectedCats.includes(key) ? 'is-active' : '']">
-                                {{ subscription.selectedCats.includes(key) ? '📡 已锁定订阅' : '🔔 订阅行业' }}
-                            </button>
-                            <span style="font-size:11px; color:#222f46;">|</span>
-                            <a @click="enterCategoryGallery(key, label, filteredPool(key))" class="vault-more-link">{{ filteredPool(key).length }}项 ➡️</a>
+    <section class="relative min-h-screen flex items-center justify-center pt-16">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center" data-aos="fade-up" data-aos-duration="1000">
+            <div class="inline-block mb-4 px-4 py-1 rounded-full glass border border-shudao-primary/30 text-shudao-primary text-sm font-semibold tracking-wide animate-pulse-slow">
+                面向 2030 · 新质生产力引擎
+            </div>
+            <h1 class="text-5xl md:text-7xl font-black mb-6 leading-tight">
+                重塑万亿级交通产业<br>
+                <span class="text-gradient">数智化新范式</span>
+            </h1>
+            <p class="mt-4 max-w-2xl mx-auto text-xl text-gray-400 mb-10">
+                依托 1.65 万亿资产与 600+ 企业矩阵，蜀道集团正以“数据为燃料、场景为牵引”，构建全域智慧交通、智能能矿与数智金融的产业 AI 闭环。
+            </p>
+            <div class="flex flex-col sm:flex-row justify-center gap-4">
+                <a href="#radar-panel" class="px-8 py-4 rounded-lg bg-gradient-to-r from-shudao-primary to-shudao-secondary text-white font-bold text-lg hover:opacity-90 transition-all shadow-[0_0_30px_rgba(0,212,255,0.4)]">
+                    进入智能招采雷达控制舱
+                </a>
+                <a href="#strategy" class="px-8 py-4 rounded-lg glass glass-hover text-white font-bold text-lg transition-all">
+                    了解 1+3+N 架构
+                </a>
+            </div>
+            
+            <div class="absolute bottom-10 left-1/2 transform -translate-x-1/2 animate-bounce">
+                <svg class="w-6 h-6 text-gray-500" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 14l-7 7m0 0l-7-7m7 7V3"></path></svg>
+            </div>
+        </div>
+    </section>
+
+    <section id="strategy" class="py-24 relative">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-16" data-aos="fade-up">
+                <h2 class="text-3xl md:text-4xl font-bold mb-4">"1 + 3 + N" 顶层架构</h2>
+                <p class="text-gray-400">不做通用大模型，做产业AI的超级 application 场景提供方</p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                <div class="glass glass-hover rounded-2xl p-8 transition-all duration-300" data-aos="fade-up" data-aos-delay="100">
+                    <div class="w-14 h-14 rounded-xl bg-shudao-primary/10 flex items-center justify-center mb-6 text-shudao-primary text-3xl font-black border border-shudao-primary/20">1</div>
+                    <h3 class="text-2xl font-bold mb-3">1 个统一底座</h3>
+                    <p class="text-gray-400 leading-relaxed">
+                        建设“蜀道AI算力与数据中台”。打破600家企业数据孤岛，汇聚交通流、地质、矿产、金融海量高质量数据，构建核心壁垒。
+                    </p>
+                </div>
+                <div class="glass glass-hover rounded-2xl p-8 transition-all duration-300 border-shudao-secondary/30" data-aos="fade-up" data-aos-delay="200">
+                    <div class="w-14 h-14 rounded-xl bg-shudao-secondary/10 flex items-center justify-center mb-6 text-shudao-secondary text-3xl font-black border border-shudao-secondary/20">3</div>
+                    <h3 class="text-2xl font-bold mb-3">3 大产业引擎</h3>
+                    <p class="text-gray-400 leading-relaxed">
+                        聚焦“智慧交通、智能能矿、数智金融”三大主业板块，微调训练行业专属大模型，实现技术与业务的深度耦合。
+                    </p>
+                </div>
+                <div class="glass glass-hover rounded-2xl p-8 transition-all duration-300" data-aos="fade-up" data-aos-delay="300">
+                    <div class="w-14 h-14 rounded-xl bg-shudao-accent/10 flex items-center justify-center mb-6 text-shudao-accent text-3xl font-black border border-shudao-accent/20">N</div>
+                    <h3 class="text-2xl font-bold mb-3">N 个高价值场景</h3>
+                    <p class="text-gray-400 leading-relaxed">
+                        在投、建、管、养、运、金融全生命周期落地N个AI application，实现可量化的降本增效与ROI提升。
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="scenarios" class="py-24 bg-black/20">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-16" data-aos="fade-up">
+                <h2 class="text-3xl md:text-4xl font-bold mb-4">三大核心赋能场景</h2>
+            </div>
+
+            <div class="space-y-8">
+                <div class="glass rounded-2xl p-8 md:p-12 flex flex-col md:flex-row gap-8 items-center" data-aos="fade-right">
+                    <div class="flex-1">
+                        <div class="text-shudao-primary font-bold mb-2 tracking-widest">综合交通板块</div>
+                        <h3 class="text-3xl font-bold mb-4">全域智慧交通：从“周期修”到“预测修”</h3>
+                        <ul class="space-y-3 text-gray-300">
+                            <li class="flex items-start gap-3">
+                                <span class="text-shudao-primary mt-1">▹</span>
+                                <span><strong>AI辅助勘察设计：</strong> 复杂山区自动生成选线方案，地质灾害风险预测，设计周期缩短30%。</span>
+                            </li>
+                            <li class="flex items-start gap-3">
+                                <span class="text-shudao-primary mt-1">▹</span>
+                                <span><strong>智慧工地与无人施工：</strong> 高海拔恶劣环境下，AI驱动的无人驾驶压路机、摊铺机集群作业。</span>
+                            </li>
+                            <li class="flex items-start gap-3">
+                                <span class="text-shudao-primary mt-1">▹</span>
+                                <span><strong>AI稽核打逃：</strong> 大数据+视觉识别，精准打击“大车小标”、“假冒绿通”，直接挽回通行费损失。</span>
+                            </li>
+                        </ul>
+                    </div>
+                    <div class="flex-1 w-full">
+                        <div class="aspect-video rounded-xl bg-gradient-to-br from-gray-800 to-gray-900 border border-white/10 flex items-center justify-center relative overflow-hidden group">
+                            <div class="absolute inset-0 bg-[url('https://images.unsplash.com/photo-1545558014-8692077e9b5c?q=80&w=1000&auto=format&fit=crop')] bg-cover bg-center opacity-40 group-hover:scale-105 transition-transform duration-700"></div>
+                            <div class="relative z-10 text-center">
+                                <div class="text-4xl mb-2">🛣️</div>
+                                <div class="font-bold">数字孪生路网</div>
+                            </div>
                         </div>
                     </div>
+                </div>
+
+                <div class="glass rounded-2xl p-8 md:p-12 flex flex-col md:flex-row-reverse gap-8 items-center" data-aos="fade-left">
+                    <div class="flex-1">
+                        <div class="text-shudao-secondary font-bold mb-2 tracking-widest">能源矿产板块</div>
+                        <h3 class="text-3xl font-bold mb-4">黑灯矿山与智能微电网</h3>
+                        <ul class="space-y-3 text-gray-300">
+                            <li class="flex items-start gap-3">
+                                <span class="text-shudao-secondary mt-1">▹</span>
+                                <span><strong>5G+AI 无人化矿山：</strong> 部署AI无人驾驶矿卡、智能选矿（机器视觉实时调整参数提高回收率）。</span>
+                            </li>
+                            <li class="flex items-start gap-3">
+                                <span class="text-shudao-secondary mt-1">▹</span>
+                                <span><strong>井下AI安全监控：</strong> 视频分析识别透水、瓦斯异常及人员违规，实现“智能化无人”。</span>
+                            </li>
+                            <li class="flex items-start gap-3">
+                                <span class="text-shudao-secondary mt-1">▹</span>
+                                <span><strong>AI 功率预测：</strong> 结合气象大模型，精准预测水风光发电功率，优化电网调度，减少弃电。</span>
+                            </li>
+                        </ul>
+                    </div>
+                    <div class="flex-1 w-full">
+                        <div class="aspect-video rounded-xl bg-gradient-to-br from-gray-800 to-gray-900 border border-white/10 flex items-center justify-center relative overflow-hidden group">
+                            <div class="absolute inset-0 bg-[url('https://images.unsplash.com/photo-1518390938368-2c5e60c710e8?q=80&w=1000&auto=format&fit=crop')] bg-cover bg-center opacity-40 group-hover:scale-105 transition-transform duration-700"></div>
+                            <div class="relative z-10 text-center">
+                                <div class="text-4xl mb-2">⚡</div>
+                                <div class="font-bold">智能微电网与无人矿卡</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="radar-panel" class="py-24 relative overflow-hidden">
+        <div class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[500px] h-[500px] bg-shudao-primary/5 blur-[120px] rounded-full pointer-events-none"></div>
+        
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+            <div class="max-w-5xl mx-auto bg-gradient-to-b from-[#121829] to-[#090d16] border-2 border-shudao-primary/30 rounded-3xl p-8 md:p-16 text-center shadow-[0_0_50px_rgba(0,212,255,0.1)]" data-aos="zoom-in">
+                <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-shudao-accent/10 border border-shudao-accent/30 text-shudao-accent text-xs font-bold mb-6 tracking-wider uppercase">
+                    PRO LEVEL · 指挥官最高生产力组件
+                </div>
+                <h2 class="text-3xl md:text-5xl font-black text-white mb-4 tracking-tight">
+                    ⚡ 集团智能化招标采购对账中枢
+                </h2>
+                <p class="text-gray-400 text-base md:text-lg max-w-3xl mx-auto mb-12 leading-relaxed">
+                    将规划蓝图中的“大宗物资集采供应链” 与 “自动化数据打捞”深度并网。全面覆盖包含减水剂、速凝剂的外加剂及压浆料等14大物资垂直行业线，实现小时级高频盲炸过滤、增量自动空投通知。
+                </p>
+                
+                <div class="flex flex-col lg:flex-row justify-center items-center gap-6">
+                    <a href="https://zb.shudao.ai" target="_blank" class="w-full lg:w-auto min-w-[340px] px-8 py-5 rounded-xl bg-gradient-to-r from-shudao-primary to-shudao-secondary text-white font-extrabold text-lg transition-all duration-300 hover:scale-[1.02] hover:shadow-[0_0_40px_rgba(0,212,255,0.6)] flex items-center justify-center gap-3">
+                        🖥️ 进入 14 大通栏数智化大厅 ↗️
+                    </a>
                     
-                    <div class="vault-scroll-stream">
-                        <div v-if="filteredPool(key).length === 0" class="placeholder-txt">本栏目暂未打捞到对账数据</div>
-                        <div v-else v-for="t in filteredPool(key).slice(0, 6)" :key="t.id" class="tender-strip-card">
-                            <div @click="openIndependentDetail(t)" class="tender-title-txt" :title="t.title">💡 {{ t.title }}</div>
-                            <span class="tender-date-tag">发布时间：{{ t.publish_time || t.publishTime || '2026-06-14' }}</span>
-                        </div>
-                    </div>
+                    <a href="https://mail.shudao.ai" target="_blank" class="w-full lg:w-auto min-w-[340px] px-8 py-5 rounded-xl bg-transparent border-2 border-shudao-accent text-shudao-accent font-extrabold text-lg transition-all duration-300 hover:bg-shudao-accent hover:text-black hover:shadow-[0_0_40px_rgba(0,255,148,0.5)] flex items-center justify-center gap-3">
+                        📬 配置小时级邮件自动通知中枢 ↗️
+                    </a>
+                    
+                    <a href="https://zb.shudaojt.com" target="_blank" class="w-full lg:w-auto min-w-[240px] px-6 py-5 rounded-xl bg-white/5 border border-white/10 text-gray-400 font-bold text-base transition-all duration-300 hover:bg-white/10 hover:text-white flex items-center justify-center gap-2">
+                        🌐 蜀道集团招采官源 ↗️
+                    </a>
                 </div>
             </div>
         </div>
+    </section>
 
-        <div class="matrix-exclusive-gallery" v-else>
-            <div class="gallery-top-nav">
-                <h2 class="gallery-title-main">📂 {{ galleryTitle }} · 库内存量历史画廊</h2>
-                <button @click="exitGalleryToHub" class="btn-back-hub">🔙 返回 14 中枢总大厅</button>
-            </div>
-            <div class="gallery-scroll-container">
-                <div v-for="t in galleryList" :key="t.id" class="gallery-tender-row">
-                    <div @click="openIndependentDetail(t)" class="gallery-tender-title" :title="t.title">💡 {{ t.title }}</div>
-                    <span class="tender-date-tag">发布时间：{{ t.publish_time || t.publishTime || '2026-06-14' }}</span>
+    <section id="ecosystem" class="py-24">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+            <h2 class="text-3xl md:text-4xl font-bold mb-12" data-aos="fade-up">资本运作与生态布局</h2>
+            
+            <div class="grid grid-cols-2 md:grid-cols-5 gap-6 mb-16" data-aos="fade-up" data-aos-delay="100">
+                <div class="glass p-6 rounded-xl hover:bg-white/5 transition-colors">
+                    <div class="text-shudao-primary font-bold text-lg mb-1">四川路桥</div>
+                    <div class="text-xs text-gray-500">600039.SH</div>
+                    <div class="text-sm text-gray-400 mt-2">数智建造主力</div>
+                </div>
+                <div class="glass p-6 rounded-xl hover:bg-white/5 transition-colors">
+                    <div class="text-shudao-primary font-bold text-lg mb-1">四川成渝</div>
+                    <div class="text-xs text-gray-500">601107.SH</div>
+                    <div class="text-sm text-gray-400 mt-2">核心路产运营</div>
+                </div>
+                <div class="glass p-6 rounded-xl hover:bg-white/5 transition-colors">
+                    <div class="text-shudao-primary font-bold text-lg mb-1">蜀道装备</div>
+                    <div class="text-xs text-gray-500">300540.SZ</div>
+                    <div class="text-sm text-gray-400 mt-2">AI+清洁能源装备</div>
+                </div>
+                <div class="glass p-6 rounded-xl hover:bg-white/5 transition-colors">
+                    <div class="text-shudao-primary font-bold text-lg mb-1">宏达股份</div>
+                    <div class="text-xs text-gray-500">600331.SH</div>
+                    <div class="text-sm text-gray-400 mt-2">有色金属与化工</div>
+                </div>
+                <div class="glass p-6 rounded-xl hover:bg-white/5 transition-colors">
+                    <div class="text-shudao-primary font-bold text-lg mb-1">新筑股份</div>
+                    <div class="text-xs text-gray-500">002480.SZ</div>
+                    <div class="text-sm text-gray-400 mt-2">轨道交通智能系统</div>
                 </div>
             </div>
-        </div>
-    </div>
-</div>
 
-<script>
-    const API_BASE = window.location.origin;
-    new Vue({
-        el: '#app',
-        data: {
-            username: localStorage.getItem('mail_username') || '',
-            searchQuery: '',
-            catMapping: {
-                GROUT_MAT: "压浆料特殊材料采购",
-                ADDITIVE_MAT: "外加剂及精细化料采购",
-                IT_SOFTWARE: "IT软件开发中枢", CLOUD_INFRA: "云基础与硬件采购", CIVIL_DESIGN: "规划建筑设计方案", TECH_BIM: "三维BIM数字化建模",
-                ROAD_BRIDGE: "路桥隧道工程施工", EARTH_STRUCT: "土石方及基建基础", POWER_GRID: "电力配网强电工程", GREEN_ENERGY: "绿电配网与充电桩",
-                STEEL_CEMENT: "大宗钢材水泥集采", HARDWARE_TOOLS: "物资五金配件采购", SUPERVISE_COST: "工程监理造价审计", CONSULT_AGENT: "代理咨询可研研究"
-            },
-            pools: {
-                GROUT_MAT: [], ADDITIVE_MAT: [],
-                IT_SOFTWARE: [], CLOUD_INFRA: [], CIVIL_DESIGN: [], TECH_BIM: [], ROAD_BRIDGE: [], EARTH_STRUCT: [],
-                POWER_GRID: [], GREEN_ENERGY: [], STEEL_CEMENT: [], HARDWARE_TOOLS: [], SUPERVISE_COST: [], CONSULT_AGENT: []
-            },
-            logs: ["📡 [双路外部信道并网大吉] 邮件系统直达与招采官源直达已亮灯！"],
-            subscription: { keywords: '', exclude_keywords: '', selectedCats: [] },
-            activeGalleryCategory: null, galleryTitle: '', galleryList: []
-        },
-        created() {
-            if (this.username) this.fetchSubscription();
-            this.fetchAllVaults();
-        },
-        methods: {
-            filteredPool(key) {
-                const pool = this.pools[key] || [];
-                if (!this.searchQuery.trim()) return pool;
-                const q = this.searchQuery.toLowerCase().trim();
-                return pool.filter(item => item.title.toLowerCase().includes(q));
-            },
-            fetchAllVaults() {
-                Object.keys(this.catMapping).forEach(c => {
-                    axios.get(`${API_BASE}/api/tenders/list?category=${c}&t=${new Date().getTime()}`)
-                    .then(res => { 
-                        this.pools[c] = res.data || []; 
-                        if (this.activeGalleryCategory === c) this.galleryList = this.pools[c];
-                    });
-                });
-            },
-            openIndependentDetail(tender) {
-                const targetId = tender.origin_id || tender.originId;
-                const encodedUrl = encodeURIComponent(tender.origin_url || tender.originUrl || '');
-                if (targetId) window.open(`/detail.html?id=${targetId}&sourceUrl=${encodedUrl}`, '_blank');
-            },
-            enterCategoryGallery(catKey, labelTitle, fullFilteredList) {
-                this.activeGalleryCategory = catKey;
-                this.galleryTitle = labelTitle;
-                this.galleryList = fullFilteredList;
-                this.logs.unshift(`📂 正在调取 [${labelTitle}] 的历史存量全量画廊...`);
-                window.scrollTo({ top: 0, behavior: 'instant' });
-            },
-            exitGalleryToHub() {
-                this.activeGalleryCategory = null;
-                this.galleryTitle = '';
-                this.galleryList = [];
-                this.logs.unshift("🔙 返回 14 分类主控制大厅。");
-            },
-            fetchSubscription() {
-                axios.get(`${API_BASE}/api/subscribe/get?username=${this.username}`).then(res => {
-                    if (res.data) {
-                        this.subscription.keywords = res.data.keywords || '';
-                        this.subscription.exclude_keywords = res.data.exclude_keywords || '';
-                        const catsStr = res.data.sub_categories || '';
-                        this.subscription.selectedCats = catsStr ? catsStr.split(',') : [];
-                    }
-                });
-            },
-            toggleCategoryCategorySubscription(catKey) {
-                const index = this.subscription.selectedCats.indexOf(catKey);
-                if (index > -1) {
-                    this.subscription.selectedCats.splice(index, 1);
-                    this.logs.unshift(`🔔 [解除] 取消监控 [${this.catMapping[catKey]}] 栏目.`);
-                } else {
-                    this.subscription.selectedCats.push(catKey);
-                    this.logs.unshift(`📡 [锁定] 正在垂直监控 [${this.catMapping[catKey]}] 栏目新公告.`);
-                }
-                this.executeSavePipeline(false);
-            },
-            saveSubscriptionDirect() {
-                this.executeSavePipeline(true);
-            },
-            executeSavePipeline(showAlert) {
-                const payload = {
-                    username: this.username,
-                    keywords: this.subscription.keywords,
-                    exclude_keywords: this.subscription.exclude_keywords,
-                    sub_categories: this.subscription.selectedCats.join(',')
-                };
-                axios.post(`${API_BASE}/api/subscribe/save`, payload).then(res => { 
-                    if (showAlert) alert("策略配置成功锁死！"); 
-                });
-            },
-            forceTriggerRadar() {
-                this.logs.unshift("⚡ [14通栏雷达重炮盲炸启动] 正在追溯倒序时光链...");
-                axios.post(`${API_BASE}/api/radar/force-trigger`).then(res => {
-                    alert(res.data.message);
-                    this.fetchAllVaults();
-                });
-            },
-            logout() { localStorage.removeItem('mail_username'); window.location.reload(); }
+            <div class="glass rounded-2xl p-8 md:p-12 max-w-4xl mx-auto" data-aos="zoom-in">
+                <h3 class="text-2xl font-bold mb-4">设立“蜀道交通AI产业基金”</h3>
+                <p class="text-gray-400 mb-6">
+                    依托蜀道资本，不盲目追求控股，而是参股投资国内优秀的AI视觉、自动驾驶、具身智能初创企业。<br>
+                    <span class="text-shudao-accent font-semibold">用蜀道的“场景和数据”换取初创企业的“技术和团队”</span>，形成产业生态闭环。
+                </p>
+                <button class="px-6 py-3 rounded-lg bg-white/10 hover:bg-white/20 text-white font-semibold transition-all border border-white/10">
+                    下载完整战略规划书 (PDF)
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <footer class="border-t border-white/5 py-12 bg-black/40">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col md:flex-row justify-between items-center gap-4">
+            <div class="flex items-center gap-2">
+                <div class="w-6 h-6 rounded bg-gradient-to-br from-shudao-primary to-shudao-secondary flex items-center justify-center font-bold text-white text-xs">蜀</div>
+                <span class="font-bold text-gray-300">蜀道数智大脑 © 2026 战略运营大盘</span>
+            </div>
+            <div class="text-sm text-gray-500">
+                万亿资产数智产业集群顶层规划
+            </div>
+        </div>
+    </footer>
+
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+    <script>
+        AOS.init({
+            duration: 800,
+            once: true
+        });
+
+        // 🌌 动态粒子画布背景逻辑
+        const canvas = document.getElementById('canvas-bg');
+        const ctx = canvas.getContext('2d');
+        let width = canvas.width = window.innerWidth;
+        let height = canvas.height = window.innerHeight;
+
+        const numParticles = 45;
+        const particles = [];
+
+        for (let i = 0; i < numParticles; i++) {
+            particles.push({
+                x: Math.random() * width,
+                y: Math.random() * height,
+                vx: (Math.random() - 0.5) * 0.4,
+                vy: (Math.random() - 0.5) * 0.4,
+                radius: Math.random() * 2 + 1
+            });
         }
-    });
-</script>
+
+        function animate() {
+            ctx.clearRect(0, 0, width, height);
+            ctx.fillStyle = 'rgba(0, 212, 255, 0.15)';
+            
+            particles.forEach(p => {
+                p.x += p.vx;
+                p.y += p.vy;
+
+                if (p.x < 0 || p.x > width) p.vx *= -1;
+                if (p.y < 0 || p.y > height) p.vy *= -1;
+
+                ctx.beginPath();
+                ctx.arc(p.x, p.y, p.radius, 0, Math.PI * 2);
+                ctx.fill();
+            });
+
+            // 绘制粒子微弱连线
+            ctx.strokeStyle = 'rgba(112, 0, 255, 0.03)';
+            ctx.lineWidth = 0.5;
+            for (let i = 0; i < numParticles; i++) {
+                for (let j = i + 1; j < numParticles; j++) {
+                    const dx = particles[i].x - particles[j].x;
+                    const dy = particles[i].y - particles[j].y;
+                    const dist = Math.sqrt(dx * dx + dy * dy);
+                    if (dist < 150) {
+                        ctx.beginTransaction;
+                        ctx.moveTo(particles[i].x, particles[i].y);
+                        ctx.lineTo(particles[j].x, particles[j].y);
+                        ctx.stroke();
+                    }
+                }
+            }
+            requestAnimationFrame(animate);
+        }
+        animate();
+
+        window.addEventListener('resize', () => {
+            width = canvas.width = window.innerWidth;
+            height = canvas.height = window.innerHeight;
+        });
+    </script>
 </body>
 </html>
