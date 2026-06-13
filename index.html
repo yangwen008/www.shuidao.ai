@@ -2,558 +2,312 @@
 <html lang="zh-CN">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-    <title>蜀道集团 · 超维AI战略 | 赛博基建中枢</title>
-    <!-- 字体 & 图标 -->
-    <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&family=Orbitron:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>14中枢大厅 - 蜀道招采万能雷达</title>
+    <script src="https://cdn.jsdelivr.net/npm/vue@2.6.14/dist/vue.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/axios/dist/axios.min.js"></script>
     <style>
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-        }
+        /* ========================================================
+           🌌 第一部分：百分百全通幅弹性流式底盘
+           ======================================================== */
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+        
+        html, body { background: #04060b; color: #8e9cae; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; -webkit-font-smoothing: antialiased; min-height: 100%; overflow-x: hidden !important; overflow-y: auto !important; }
+        [v-cloak] { display: none !important; }
+        
+        #app { display: flex; flex-direction: column; min-height: 100vh; width: 100vw; }
+        
+        /* 极致精细顶舱线 */
+        .header { height: 50px; background: #080d16; border-bottom: 1px solid rgba(59, 130, 246, 0.08); display: flex; align-items: center; justify-content: space-between; padding: 0 20px; box-shadow: 0 4px 20px rgba(0, 0, 0, 0.6); position: fixed; top: 0; left: 0; width: 100vw; z-index: 1000; }
+        .logo-area { display: flex; align-items: center; gap: 14px; }
+        .logo-text { font-size: 14px; font-weight: 900; color: #ffffff; letter-spacing: 1.5px; white-space: nowrap; }
+        
+        /* 🌟 【特权醒目并网纽带】：霓虹高亮核心外部直达控制台按钮 */
+        .gate-link-btn { display: inline-flex; align-items: center; padding: 5px 12px; font-size: 11px; font-weight: bold; border-radius: 4px; text-decoration: none; transition: all 0.2s ease; cursor: pointer; border: 1px solid transparent; white-space: nowrap; }
+        /* 邮件系统直达入口：高能科技蓝 */
+        .btn-gate-mail { background: rgba(37, 99, 235, 0.15); border-color: rgba(37, 99, 235, 0.4); color: #3b82f6; box-shadow: inset 0 0 10px rgba(59, 130, 246, 0.1); }
+        .btn-gate-mail:hover { background: #2563eb; color: #ffffff; box-shadow: 0 0 15px rgba(37, 99, 235, 0.5); transform: translateY(-0.5px); }
+        /* 原始招采网直达入口：硬核工业金 */
+        .btn-gate-source { background: rgba(217, 119, 6, 0.15); border-color: rgba(217, 119, 6, 0.4); color: #f59e0b; box-shadow: inset 0 0 10px rgba(245, 158, 11, 0.1); }
+        .btn-gate-source:hover { background: #d97706; color: #ffffff; box-shadow: 0 0 15px rgba(217, 119, 6, 0.5); transform: translateY(-0.5px); }
 
-        body {
-            background-color: #000000;
-            font-family: 'Space Grotesk', sans-serif;
-            color: #e2f0ff;
-            overflow-x: hidden;
-            position: relative;
-        }
+        /* 中央万能雷达搜索框 */
+        .search-center-deck { width: 380px; }
+        .search-radar-input { width: 100%; padding: 7px 16px; background: #020408; border: 1px solid rgba(59, 130, 246, 0.15); border-radius: 6px; color: #ffffff; font-size: 11px; outline: none; text-align: center; }
+        .search-radar-input:focus { border-color: #3b82f6; background: #060a14; box-shadow: 0 0 15px rgba(59, 130, 246, 0.2); }
+        
+        .user-panel-info { font-size: 11px; color:#475569; display: flex; align-items: center; gap: 12px; }
+        
+        /* 主体布局舱 */
+        .main-container { display: flex; flex: 1; width: 100vw; margin-top: 50px; min-height: calc(100vh - 50px); }
+        
+        /* Left 极窄边侧舱 */
+        .sidebar-left { width: 12%; background: #05080e; border-right: 1px solid rgba(255, 255, 255, 0.02); padding: 12px; display: flex; flex-direction: column; gap: 14px; position: fixed; top: 50px; left: 0; height: calc(100vh - 50px); overflow-y: auto; z-index: 900; }
+        .section-title { font-size: 10px; font-weight: 800; color: #3b82f6; text-transform: uppercase; letter-spacing: 1px; border-left: 2px solid #3b82f6; padding-left: 6px; }
+        .card-panel { background: rgba(10, 16, 26, 0.8); border: 1px solid rgba(59, 130, 246, 0.05); border-radius: 4px; padding: 8px; }
+        .form-label { display: block; font-size: 10px; color: #334155; margin-bottom: 4px; font-weight: bold; }
+        .textarea-custom { width: 100%; height: 42px; background: #010204; border: 1px solid rgba(255, 255, 255, 0.04); border-radius: 3px; color: #ffffff; padding: 4px; font-size: 11px; outline: none; resize: none; }
+        
+        .btn-blue { width: 100%; padding: 6px; background: #2563eb; color: white; border: none; border-radius: 3px; font-size: 11px; font-weight: bold; cursor: pointer; }
+        .btn-trigger { width: 100%; padding: 8px; background: #991b1b; color: white; border: none; border-radius: 3px; font-size: 11px; font-weight: bold; cursor: pointer; }
+        .log-box { font-family: monospace; font-size: 9px; color: #10b981; background: #010204; padding: 6px; border-radius: 2px; height: 110px; overflow-y: auto; }
 
-        /* 动态3D扫描线 + 粒子背景 */
-        canvas#webglCanvas {
-            position: fixed;
-            top: 0;
-            left: 0;
-            width: 100%;
-            height: 100%;
-            z-index: 0;
-            opacity: 0.55;
-            pointer-events: none;
-        }
+        /* ========================================================
+           🖥️ 第二部分：【百分百弹性自适应】1 列宽幅大通栏主大厅布局
+           ======================================================== */
+        .matrix-main-scroller { flex: 1; margin-left: 12%; overflow-y: auto; min-height: 100%; display: flex; justify-content: center; background: #030509; width: 88%; }
+        .content-matrix-deck { width: 100%; display: grid; grid-template-columns: repeat(1, 1fr); gap: 14px; padding: 16px; align-content: start; }
+        
+        /* 全通幅方舱 */
+        .matrix-cell-vault { background: #0c1220; border: 1px solid rgba(59, 130, 246, 0.08); border-radius: 6px; display: flex; flex-direction: column; box-shadow: 0 4px 20px rgba(0,0,0,0.3); width: 100%; }
+        
+        /* 方舱头部 */
+        .vault-header { padding: 12px 16px; background: #11192c; display: flex; align-items: center; justify-content: space-between; border-bottom: 1px solid rgba(255,255,255,0.01); }
+        .vault-text { font-size: 12.5px; font-weight: 900; color: #ffffff; letter-spacing: 0.5px; }
+        
+        .vault-action-deck { display: flex; align-items: center; gap: 12px; }
+        
+        .sub-toggle-btn { background: rgba(255,255,255,0.02); border: 1px solid rgba(59, 130, 246, 0.25); color: #3b82f6; font-size: 10px; font-weight: bold; padding: 3px 12px; border-radius: 4px; cursor: pointer; transition: all 0.15s ease; }
+        .sub-toggle-btn.is-active { background: linear-gradient(135deg, #10b981 0%, #059669 100%); border-color: #10b981; color: white; box-shadow: 0 0 10px rgba(16,185,129,0.35); }
+        
+        .vault-more-link { font-size: 11.5px; color: #3b82f6; text-decoration: none; cursor: pointer; font-weight: bold; }
+        .vault-more-link:hover { text-decoration: underline; color: #60a5fa; }
+        
+        .vault-scroll-stream { padding: 12px 16px; display: flex; flex-direction: column !important; gap: 6px; background: rgba(13,21,37,0.15); width: 100%; }
+        
+        /* 终极自适应对账卡片 */
+        .tender-strip-card { display: flex !important; flex-direction: row !important; width: 100%; background: rgba(255, 255, 255, 0.005); border-bottom: 1px dashed rgba(255,255,255,0.03); padding: 9px 4px; align-items: flex-start !important; justify-content: space-between; gap: 32px; }
+        .tender-strip-card:hover { background: rgba(59,130,246,0.04); }
+        
+        /* 智能双行呼吸折行 */
+        .tender-title-txt { font-size: 13px; font-weight: 600; color: #cbd5e1; line-height: 1.5; cursor: pointer; flex: 1; min-width: 0; text-align: left; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; white-space: normal !important; }
+        .tender-title-txt:hover { color: #3b82f6; text-decoration: underline; }
+        
+        /* 右侧原始发布时间 */
+        .tender-date-tag { font-size: 12px; color: #64748b; font-family: monospace; font-weight: bold; white-space: nowrap; flex-shrink: 0; text-align: right; margin-top: 2px; }
+        
+        .placeholder-txt { text-align: center; padding: 30px 0; color: #1a2336; font-size: 12px; font-style: italic; }
 
-        .cyber-grid {
-            position: fixed;
-            top: 0;
-            left: 0;
-            width: 100%;
-            height: 100%;
-            background-image: 
-                repeating-linear-gradient(0deg, rgba(0, 255, 255, 0.08) 0px, rgba(0, 255, 255, 0.08) 1px, transparent 1px, transparent 40px),
-                repeating-linear-gradient(90deg, rgba(0, 255, 255, 0.08) 0px, rgba(0, 255, 255, 0.08) 1px, transparent 1px, transparent 40px);
-            pointer-events: none;
-            z-index: 1;
-        }
-
-        .glow-lines {
-            position: fixed;
-            width: 100%;
-            height: 100%;
-            background: radial-gradient(circle at 20% 30%, rgba(0, 255, 255, 0.05) 0%, transparent 60%);
-            z-index: 1;
-        }
-
-        .container {
-            max-width: 1400px;
-            margin: 0 auto;
-            padding: 0 2rem;
-            position: relative;
-            z-index: 10;
-        }
-
-        /* 科幻导航栏 */
-        .navbar {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            padding: 1.5rem 0;
-            border-bottom: 1px solid rgba(0, 255, 255, 0.4);
-            backdrop-filter: blur(8px);
-            flex-wrap: wrap;
-            background: rgba(0, 0, 0, 0.5);
-            border-radius: 0 0 28px 28px;
-            margin-bottom: 1rem;
-        }
-
-        .logo {
-            display: flex;
-            align-items: center;
-            gap: 15px;
-        }
-
-        .logo-icon {
-            font-size: 2.5rem;
-            color: #0ff;
-            filter: drop-shadow(0 0 8px cyan);
-            animation: pulseGlow 2s infinite;
-        }
-
-        @keyframes pulseGlow {
-            0% { text-shadow: 0 0 0px cyan; }
-            100% { text-shadow: 0 0 12px cyan; }
-        }
-
-        .logo h1 {
-            font-family: 'Orbitron', monospace;
-            font-size: 1.9rem;
-            font-weight: 800;
-            background: linear-gradient(135deg, #FFFFFF, #00ffff, #aa66ff);
-            -webkit-background-clip: text;
-            background-clip: text;
-            color: transparent;
-            letter-spacing: 2px;
-        }
-
-        .nav-links {
-            display: flex;
-            gap: 2rem;
-            list-style: none;
-        }
-
-        .nav-links a {
-            text-decoration: none;
-            color: #bbf0ff;
-            font-weight: 500;
-            font-family: 'Orbitron', monospace;
-            font-size: 0.85rem;
-            letter-spacing: 1px;
-            transition: 0.2s;
-            position: relative;
-        }
-
-        .nav-links a:before {
-            content: "//";
-            opacity: 0;
-            margin-right: 5px;
-            transition: 0.2s;
-        }
-
-        .nav-links a:hover:before {
-            opacity: 1;
-        }
-
-        .nav-links a:hover {
-            color: #0ff;
-            text-shadow: 0 0 6px cyan;
-        }
-
-        .btn-cyber {
-            background: rgba(0, 255, 255, 0.1);
-            border: 1.5px solid #0ff;
-            padding: 0.6rem 1.8rem;
-            border-radius: 60px;
-            color: #0ff;
-            font-weight: bold;
-            font-family: 'Orbitron', monospace;
-            backdrop-filter: blur(4px);
-            transition: 0.3s;
-            cursor: pointer;
-            box-shadow: 0 0 6px rgba(0, 255, 255, 0.6);
-        }
-
-        .btn-cyber:hover {
-            background: #0ff;
-            color: black;
-            box-shadow: 0 0 18px cyan;
-            transform: scale(1.02);
-        }
-
-        /* Hero 全息样式 */
-        .hero {
-            padding: 5rem 0 3rem;
-            position: relative;
-        }
-
-        .glitch-text {
-            font-size: 4.2rem;
-            font-family: 'Orbitron', monospace;
-            font-weight: 900;
-            letter-spacing: -2px;
-            line-height: 1.2;
-            text-transform: uppercase;
-            animation: glitch 3s infinite;
-        }
-
-        @keyframes glitch {
-            0%, 100% { text-shadow: 0.05em 0 0 rgba(255,0,255,0.5), -0.05em -0.025em 0 rgba(0,255,255,0.5); }
-            25% { text-shadow: -0.05em -0.025em 0 rgba(255,0,255,0.5), 0.025em 0.05em 0 rgba(0,255,255,0.5); }
-            50% { text-shadow: 0.025em 0.05em 0 rgba(255,0,255,0.5), 0.05em 0 0 rgba(0,255,255,0.5); }
-        }
-
-        .gradient-neon {
-            background: linear-gradient(125deg, #0ff, #f0f, #ffaa33);
-            background-clip: text;
-            -webkit-background-clip: text;
-            color: transparent;
-        }
-
-        .hero p {
-            font-size: 1.2rem;
-            max-width: 650px;
-            background: rgba(0, 0, 0, 0.6);
-            backdrop-filter: blur(4px);
-            padding: 1rem;
-            border-radius: 20px;
-            border-left: 4px solid cyan;
-        }
-
-        .stats-holo {
-            display: flex;
-            gap: 2rem;
-            margin-top: 2.5rem;
-            flex-wrap: wrap;
-        }
-
-        .holo-card {
-            background: rgba(10, 20, 40, 0.65);
-            backdrop-filter: blur(12px);
-            border-radius: 32px;
-            padding: 1rem 1.8rem;
-            border: 1px solid rgba(0, 255, 255, 0.7);
-            box-shadow: 0 0 20px rgba(0, 255, 255, 0.2);
-            font-family: 'Orbitron', monospace;
-            transition: 0.2s;
-        }
-
-        /* 赛道卡片 - 科幻风格 */
-        .section-title {
-            font-size: 2.6rem;
-            font-family: 'Orbitron', monospace;
-            margin: 4rem 0 2rem;
-            display: flex;
-            align-items: center;
-            gap: 15px;
-            border-left: 5px solid cyan;
-            padding-left: 20px;
-        }
-
-        .pillar-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
-            gap: 2rem;
-        }
-
-        .cyber-card {
-            background: rgba(6, 12, 26, 0.75);
-            backdrop-filter: blur(12px);
-            border-radius: 28px;
-            padding: 1.8rem;
-            border: 1px solid rgba(0, 255, 255, 0.4);
-            transition: all 0.25s ease;
-            position: relative;
-            overflow: hidden;
-        }
-
-        .cyber-card::before {
-            content: '';
-            position: absolute;
-            top: 0;
-            left: -100%;
-            width: 100%;
-            height: 100%;
-            background: linear-gradient(90deg, transparent, rgba(0, 255, 255, 0.2), transparent);
-            transition: 0.5s;
-        }
-
-        .cyber-card:hover::before {
-            left: 100%;
-        }
-
-        .cyber-card:hover {
-            transform: translateY(-8px);
-            border-color: #ff44ff;
-            box-shadow: 0 0 28px rgba(0, 200, 255, 0.5);
-        }
-
-        .card-icon {
-            font-size: 2.8rem;
-            margin-bottom: 1rem;
-            color: cyan;
-            filter: drop-shadow(0 0 5px cyan);
-        }
-
-        .pillar-meta {
-            display: flex;
-            gap: 10px;
-            margin: 1rem 0;
-            flex-wrap: wrap;
-        }
-
-        .tag-cyber {
-            background: rgba(0, 255, 255, 0.2);
-            padding: 0.2rem 0.9rem;
-            border-radius: 20px;
-            font-size: 0.7rem;
-            font-family: monospace;
-            border: 0.5px solid cyan;
-        }
-
-        .kpi-data {
-            margin-top: 1rem;
-            border-top: 1px dashed rgba(0, 255, 255, 0.5);
-            padding-top: 1rem;
-            font-size: 0.85rem;
-            font-weight: 500;
-        }
-
-        /* 全息架构图 */
-        .holo-arch {
-            background: rgba(0, 0, 0, 0.6);
-            border-radius: 2rem;
-            padding: 2rem;
-            margin: 3rem 0;
-            border: 1px solid rgba(0, 255, 255, 0.8);
-            box-shadow: 0 0 30px rgba(0, 255, 255, 0.2);
-        }
-
-        .arch-nodes {
-            display: flex;
-            flex-wrap: wrap;
-            justify-content: center;
-            gap: 1.5rem;
-        }
-
-        .node-glow {
-            background: #030c1a;
-            border-radius: 30px;
-            padding: 1rem 1.8rem;
-            font-family: 'Orbitron', monospace;
-            border: 1px solid cyan;
-            box-shadow: 0 0 12px rgba(0, 255, 255, 0.4);
-            transition: 0.2s;
-        }
-
-        .timeline-quote {
-            background: radial-gradient(ellipse at left, #061a2c, #01060e);
-            border-radius: 32px;
-            padding: 2rem;
-            border-right: 6px solid #ff44ff;
-            margin: 2rem 0;
-        }
-
-        footer {
-            text-align: center;
-            padding: 2rem;
-            border-top: 1px solid rgba(0, 255, 255, 0.3);
-            margin-top: 3rem;
-            font-family: monospace;
-        }
-        @media (max-width: 700px) {
-            .glitch-text { font-size: 2.3rem; }
-            .container { padding: 0 1rem; }
-        }
+        /* 二级全量瀑布历史画廊 */
+        .matrix-exclusive-gallery { width: 87%; margin-left: 13%; background: #060913; padding: 24px; display: flex; flex-direction: column; min-height: 100%; }
+        .gallery-top-nav { display: flex; align-items: center; justify-content: space-between; border-bottom: 1px solid rgba(59,130,246,0.15); padding-bottom: 12px; margin-bottom: 16px; width: 100%; }
+        .btn-back-hub { padding: 6px 16px; background: #1e293b; color: #cbd5e1; font-size: 11.5px; border-radius: 4px; cursor: pointer; border: none; font-weight: bold; }
+        .gallery-title-main { font-size: 16px; font-weight: 900; color: white; }
+        .gallery-scroll-container { display: flex; flex-direction: column; gap: 6px; width: 100%; }
+        .gallery-tender-row { background: #0c1220; border: 1px solid rgba(59, 130, 246, 0.06); padding: 12px 20px; border-radius: 4px; display: flex; align-items: flex-start; justify-content: space-between; gap: 32px; }
+        .gallery-tender-title { font-size: 13.5px; font-weight: 700; color: #f1f5f9; cursor: pointer; flex: 1; min-width: 0; line-height: 1.5; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; white-space: normal !important; }
     </style>
 </head>
 <body>
+<div id="app" v-cloak>
+    <div class="header">
+        <div class="logo-area">
+            <span class="logo-text">SHUDAO.MATRIX 2026</span>
+            <a href="https://mail.shudao.ai" target="_blank" class="gate-link-btn btn-gate-mail">📬 邮件中枢直达</a>
+            <a href="https://zb.shudaojt.com" target="_blank" class="gate-link-btn btn-gate-source">🌐 蜀道招采官源</a>
+        </div>
+        
+        <div class="search-center-deck">
+            <input type="text" v-model="searchQuery" class="search-radar-input" placeholder="输入搜索词，14大垂直细分行业即时跨栏交叉检索对账...">
+        </div>
+        
+        <div class="user-panel-info">
+            <template v-if="username">
+                👤 授权凭证: <strong style="color:#ffffff;">{{ username }}</strong>
+                <span style="color:rgba(255,255,255,0.05); margin:0 4px;">|</span>
+                <button @click="logout" style="background:none; border:none; color:#3b82f6; cursor:pointer; font-weight:bold;">退出</button>
+            </template>
+            <template v-else>
+                <a href="/zb_login.html" style="color: #3b82f6; text-decoration: none; font-weight: bold;">🔑 凭证登录</a>
+            </template>
+        </div>
+    </div>
 
-<canvas id="webglCanvas"></canvas>
-<div class="cyber-grid"></div>
-<div class="glow-lines"></div>
-
-<div class="container">
-    <div class="navbar">
-        <div class="logo">
-            <i class="fas fa-microchip logo-icon"></i>
+    <div class="main-container">
+        <div class="sidebar-left">
             <div>
-                <h1>SHUDAO·CYBER AI</h1>
-                <span style="font-size: 0.7rem; letter-spacing: 2px;">| NEURAL INFRASTRUCTURE</span>
+                <div class="section-title">高频雷达引爆</div>
+                <div class="card-panel" style="margin-top:6px;">
+                    <button @click="forceTriggerRadar" class="btn-trigger" :disabled="!username">🚀 突击对账</button>
+                </div>
+            </div>
+
+            <div>
+                <div class="section-title">附加过滤词锁</div>
+                <div class="card-panel" style="margin-top:6px;">
+                    <template v-if="username">
+                        <div style="margin-bottom:8px;">
+                            <label class="form-label">🎯 包含词 (逗号隔开)</label>
+                            <textarea v-model="subscription.keywords" class="textarea-custom" placeholder="选填"></textarea>
+                        </div>
+                        <div style="margin-bottom:6px;">
+                            <label class="form-label">❌ 排除词</label>
+                            <textarea v-model="subscription.exclude_keywords" class="textarea-custom" placeholder="选填"></textarea>
+                        </div>
+                        <button @click="saveSubscriptionDirect" class="btn-blue">🔒 锁死策略全局词</button>
+                    </template>
+                    <div v-else style="font-size:10px; text-align:center; color:#1c2535;">开锁后配置额外过滤词</div>
+                </div>
+            </div>
+
+            <div style="flex: 1; display: flex; flex-direction: column;">
+                <div class="section-title">动态对账日志</div>
+                <div class="log-box" style="margin-top:6px; flex: 1;">
+                    <div v-for="log in logs">{{ log }}</div>
+                </div>
             </div>
         </div>
-        <ul class="nav-links">
-            <li><a href="#neural-pillars">//NEURAL_CORE</a></li>
-            <li><a href="#cyber-org">//AI_COMMAND</a></li>
-            <li><a href="#roadmap">//TIMELINE</a></li>
-            <li><a href="#deploy">//DEPLOY</a></li>
-        </ul>
-        <button class="btn-cyber" id="githubDeployBtn"><i class="fab fa-github"></i> CLOUDFLARE·DEPLOY</button>
-    </div>
 
-    <div class="hero">
-        <div class="badge" style="background: rgba(0,255,255,0.2); width: fit-content; padding: 4px 14px; border-radius: 30px; margin-bottom: 20px; backdrop-filter: blur(4px);"><i class="fas fa-satellite-dish"></i> 蜀道集团运营总指挥部 · AI超频战略 2026-2029</div>
-        <div class="glitch-text">AI DRIVES <span class="gradient-neon">INFINITY</span><br>基建·能源·物流</div>
-        <p><i class="fas fa-quote-left"></i> “不造AI，只用AI；只为算账，不为面子” — 全维智能引擎三年实现累计降本超15亿，渗透率突破72%，重塑交通产业智变基因。</p>
-        <div class="stats-holo">
-            <div class="holo-card"><i class="fas fa-chart-line"></i> 降本峰值 ¥2.1B</div>
-            <div class="holo-card"><i class="fas fa-microchip"></i> AI渗透率 ≥72%</div>
-            <div class="holo-card"><i class="fas fa-cloud-upload-alt"></i> 对外输出AI引擎 x3</div>
-        </div>
-        <button class="btn-cyber" id="exploreBtn" style="margin-top: 2rem;"><i class="fas fa-globe"></i> 扫描五大赛道</button>
-    </div>
-
-    <!-- 五大赛道 超科幻版 -->
-    <div id="neural-pillars">
-        <div class="section-title"><i class="fas fa-brain"></i> 神经网络赛道 · 共生矩阵</div>
-        <div class="pillar-grid">
-            <div class="cyber-card"><div class="card-icon"><i class="fas fa-helmet-safety"></i></div><h3>智能建造·异构觉醒</h3><div class="pillar-meta"><span class="tag-cyber">优先级 ALPHA</span><span class="tag-cyber">年投8kw</span></div><p>AI进度自进化调度 + 视觉神经巡检 + 结构健康预知维护。四川路桥全域覆盖，工期延误降低21% 。</p><div class="kpi-data"><i class="fas fa-chart-simple"></i> KPI: 事故率↓32% · 直接降本¥4800w/年</div></div>
-            <div class="cyber-card"><div class="card-icon"><i class="fas fa-car-tunnel"></i></div><h3>智慧交通·超感运营</h3><div class="pillar-meta"><span class="tag-cyber">ROI 爆点</span><span class="tag-cyber">川高/成渝</span></div><p>AI动态全息收费、微秒级事故识别、路面病害自愈诊断，通行效率+23%，年预算5kw。</p><div class="kpi-data"><i class="fas fa-gauge-high"></i> 拥堵指数↓28% · 养护ROI 1:4.2</div></div>
-            <div class="cyber-card"><div class="card-icon"><i class="fas fa-bolt"></i></div><h3>能源矿山·氦闪调度</h3><div class="pillar-meta"><span class="tag-cyber">零碳跃迁</span><span class="tag-cyber">蜀道装备/宏达</span></div><p>氢锂储能AI oracle + 源网荷储一体化 + 矿山边坡4D预警，多龙铜矿智慧能源效率↑19% 。</p><div class="kpi-data"><i class="fas fa-charging-station"></i> 清洁能源消纳率提升至96%</div></div>
-            <div class="cyber-card"><div class="card-icon"><i class="fas fa-robot"></i></div><h3>智慧物流·奇点仓储</h3><div class="pillar-meta"><span class="tag-cyber">数字孪生体</span><span class="tag-cyber">蜀道物流</span></div><p>运力自演化匹配+全息仓库调度，空驶率降低18%，园区坪效提升31% 。</p><div class="kpi-data"><i class="fas fa-chart-line"></i> 物流成本↓12% · 日均处理单量+45%</div></div>
-            <div class="cyber-card"><div class="card-icon"><i class="fas fa-chart-network"></i></div><h3>产融智脑·中枢中台</h3><div class="pillar-meta"><span class="tag-cyber">BASEMENT</span><span class="tag-cyber">蜀道资本</span></div><p>AI全维风控模型+合同自审核大模型+集团数据云湖，投决效率+50% 。</p><div class="kpi-data"><i class="fas fa-shield-haltered"></i> 风险识别准确率98% · 规避损失¥1.2亿/年</div></div>
-        </div>
-    </div>
-
-    <!-- 组织架构+全息AI推进委员会 -->
-    <div id="cyber-org">
-        <div class="section-title"><i class="fas fa-microchip"></i> 中央智控单元 · 架构矩阵</div>
-        <div class="holo-arch">
-            <div style="display: flex; flex-wrap: wrap; justify-content: space-between; gap: 16px;">
-                <div><i class="fas fa-user-astronaut"></i> <strong>总指挥：运营总经理</strong><br>绝对决策权</div>
-                <div><i class="fas fa-network-wired"></i> 子节点：路桥AI lab / 高速智控中心 / 能源超算组 / 物流仿生院</div>
-                <div><i class="fas fa-chart-simple"></i> 红队机制：ROI低于阈值立即熔断</div>
-                <div><i class="fas fa-chart-pie"></i> 投资配比：30%内生进化 / 50%超限采购 / 20%战略夺舍</div>
+        <div class="matrix-main-scroller" v-if="!activeGalleryCategory">
+            <div class="content-matrix-deck">
+                <div v-for="(label, key) in catMapping" :key="key" class="matrix-cell-vault">
+                    <div class="vault-header">
+                        <div class="vault-title-pack"><span class="vault-text">📁 {{ label }}</span></div>
+                        
+                        <div class="vault-action-deck">
+                            <button 
+                                v-if="username"
+                                @click="toggleCategoryCategorySubscription(key)"
+                                :class="['sub-toggle-btn', subscription.selectedCats.includes(key) ? 'is-active' : '']">
+                                {{ subscription.selectedCats.includes(key) ? '📡 已锁定订阅' : '🔔 订阅行业' }}
+                            </button>
+                            <span style="font-size:11px; color:#222f46;">|</span>
+                            <a @click="enterCategoryGallery(key, label, filteredPool(key))" class="vault-more-link">{{ filteredPool(key).length }}项 ➡️</a>
+                        </div>
+                    </div>
+                    
+                    <div class="vault-scroll-stream">
+                        <div v-if="filteredPool(key).length === 0" class="placeholder-txt">本栏目暂未打捞到对账数据</div>
+                        <div v-else v-for="t in filteredPool(key).slice(0, 6)" :key="t.id" class="tender-strip-card">
+                            <div @click="openIndependentDetail(t)" class="tender-title-txt" :title="t.title">💡 {{ t.title }}</div>
+                            <span class="tender-date-tag">发布时间：{{ t.publish_time || t.publishTime || '2026-06-14' }}</span>
+                        </div>
+                    </div>
+                </div>
             </div>
-            <div class="arch-nodes" style="margin-top: 2rem;">
-                <div class="node-glow"><i class="fas fa-dice-d6"></i> POC沙盒实验</div>
-                <div class="node-glow"><i class="fas fa-brain"></i> AI数据中台</div>
-                <div class="node-glow"><i class="fas fa-bug"></i> 红队量化评估</div>
-                <div class="node-glow"><i class="fas fa-chart-line"></i> 季度ROI听证会</div>
+        </div>
+
+        <div class="matrix-exclusive-gallery" v-else>
+            <div class="gallery-top-nav">
+                <h2 class="gallery-title-main">📂 {{ galleryTitle }} · 库内存量历史画廊</h2>
+                <button @click="exitGalleryToHub" class="btn-back-hub">🔙 返回 14 中枢总大厅</button>
             </div>
-            <div style="margin-top: 1rem;"><i class="fas fa-satellite"></i> 内嵌KPI协议：每个AI项目必须提供“年度可量化收益估值”，禁止任何演示级伪AI。</div>
-        </div>
-    </div>
-
-    <!-- 三阶段路线图+风险控制 升华 -->
-    <div id="roadmap">
-        <div class="section-title"><i class="fas fa-charging-station"></i> 时间晶体 · 三阶跃迁</div>
-        <div class="pillar-grid" style="grid-template-columns: repeat(3,1fr);">
-            <div class="cyber-card"><i class="fas fa-waveform" style="font-size: 2rem;"></i><h3>2026 神经突触</h3><p>试点10个深度场景：隧道自检、氢能AI调度、智慧收费站，沉淀模型工厂，AI渗透率26% 。</p><div class="kpi-data">POC成功率＞75%</div></div>
-            <div class="cyber-card"><i class="fas fa-microchip" style="font-size: 2rem;"></i><h3>2027 超维并联</h3><p>规模部署AI智能体集群，输出2个标准化SaaS产品（道路巡检/矿山安全云），渗透率超55% 。</p><div class="kpi-data">节省成本超7亿/年</div></div>
-            <div class="cyber-card"><i class="fas fa-gem" style="font-size: 2rem;"></i><h3>2028-2029 奇点生态</h3><p>全产业AI原生决策，对外赋能3款核心产品，累计降本¥15亿+，成为全球基建AI标杆。</p><div class="kpi-data">行业标准制定者</div></div>
-        </div>
-    </div>
-
-    <div class="timeline-quote">
-        <i class="fas fa-quote-left" style="font-size: 2rem; opacity: 0.7; margin-right: 12px;"></i>
-        <strong style="font-family: 'Orbitron';">// 战略核芯：先跑出10个单场景省1亿的工程，再谈生态。—— 蜀道AI禁令</strong><br>
-        <div style="margin-top: 1rem; display: flex; gap: 0.8rem; flex-wrap: wrap;">
-            <span class="tag-cyber"><i class="fas fa-shield"></i> 风险防火墙：先小规模POC，拒绝大跃进</span>
-            <span class="tag-cyber"><i class="fas fa-database"></i> 数据清洁计划2026</span>
-            <span class="tag-cyber"><i class="fas fa-chart-simple"></i> 量化否决制</span>
-        </div>
-    </div>
-
-    <!-- 部署 + 投资标的 -->
-    <div id="deploy" style="margin: 3rem 0;">
-        <div class="section-title"><i class="fab fa-cloudflare"></i> GITHUB + CLOUDFLARE 脉冲部署</div>
-        <div style="display: flex; flex-wrap: wrap; gap: 2rem;">
-            <div style="flex:1; background: rgba(0, 20, 40, 0.7); backdrop-filter: blur(12px); border-radius: 28px; padding: 2rem; border: 1px solid #0ff;">
-                <i class="fab fa-github-alt" style="font-size: 2rem; color:#0ff;"></i>
-                <h3>一键部署星云指令</h3>
-                <p>推送仓库至GitHub → Cloudflare Pages连接 → 秒级获取全球加速域名，蜀道AI战略中枢闪耀web3.0。</p>
-                <button class="btn-cyber" id="deployNowButton"><i class="fas fa-rocket"></i> 启动部署模拟</button>
-            </div>
-            <div style="flex:1; background: rgba(0, 20, 40, 0.7); backdrop-filter: blur(12px); border-radius: 28px; padding: 2rem; border: 1px solid #f0f;">
-                <i class="fas fa-hand-sparkles"></i>
-                <h3>战略并购·猎户座计划</h3>
-                <p>深度锁定交通视觉大模型、矿山L4级自动驾驶、能源调度AI芯片，计划控股或合资2-3家独角兽，2027完成生态闭环。</p>
-                <div class="tag-cyber">标的：边缘智算 / 氢能AI调度初创 / 机器视觉领航者</div>
+            <div class="gallery-scroll-container">
+                <div v-for="t in galleryList" :key="t.id" class="gallery-tender-row">
+                    <div @click="openIndependentDetail(t)" class="gallery-tender-title" :title="t.title">💡 {{ t.title }}</div>
+                    <span class="tender-date-tag">发布时间：{{ t.publish_time || t.publishTime || '2026-06-14' }}</span>
+                </div>
             </div>
         </div>
     </div>
-
-    <footer>
-        <p>© 蜀道集团 · 赛博中枢 | 战略版本 2.0 | 所有AI模块基于量化降本增效协议 | 实时遥测数据已就绪</p>
-        <p style="margin-top: 8px;"><i class="fas fa-code-branch"></i> 以上均是测试内容，不要当真。</p>
-    </footer>
 </div>
 
 <script>
-    // 三维粒子背景（轻量科幻画布）
-    const canvas = document.getElementById('webglCanvas');
-    const ctx = canvas.getContext('2d');
-    let width, height;
-    let particles = [];
-    const PARTICLE_COUNT = 180;
-
-    function initParticles() {
-        for(let i=0;i<PARTICLE_COUNT;i++) {
-            particles.push({
-                x: Math.random(),
-                y: Math.random(),
-                radius: Math.random() * 1.8 + 0.5,
-                speedX: (Math.random() - 0.5) * 0.002,
-                speedY: (Math.random() - 0.5) * 0.0015,
-                alpha: Math.random() * 0.5 + 0.2
-            });
-        }
-    }
-
-    function resizeCanvas() {
-        width = window.innerWidth;
-        height = window.innerHeight;
-        canvas.width = width;
-        canvas.height = height;
-    }
-
-    function drawParticles() {
-        if(!ctx) return;
-        ctx.clearRect(0, 0, width, height);
-        ctx.fillStyle = '#000';
-        ctx.fillRect(0, 0, width, height);
-        for(let p of particles) {
-            ctx.beginPath();
-            ctx.arc(p.x * width, p.y * height, p.radius, 0, Math.PI*2);
-            ctx.fillStyle = `rgba(0, 200, 255, ${p.alpha * 0.6})`;
-            ctx.fill();
-            // 线条连接
-            for(let other of particles) {
-                const dx = (p.x - other.x)*width;
-                const dy = (p.y - other.y)*height;
-                const dist = Math.hypot(dx, dy);
-                if(dist < 100 && p !== other) {
-                    ctx.beginPath();
-                    ctx.moveTo(p.x*width, p.y*height);
-                    ctx.lineTo(other.x*width, other.y*height);
-                    ctx.strokeStyle = `rgba(0, 180, 255, ${0.08 * (1 - dist/150)})`;
-                    ctx.stroke();
+    const API_BASE = window.location.origin;
+    new Vue({
+        el: '#app',
+        data: {
+            username: localStorage.getItem('mail_username') || '',
+            searchQuery: '',
+            catMapping: {
+                GROUT_MAT: "压浆料特殊材料采购",
+                ADDITIVE_MAT: "外加剂及精细化料采购",
+                IT_SOFTWARE: "IT软件开发中枢", CLOUD_INFRA: "云基础与硬件采购", CIVIL_DESIGN: "规划建筑设计方案", TECH_BIM: "三维BIM数字化建模",
+                ROAD_BRIDGE: "路桥隧道工程施工", EARTH_STRUCT: "土石方及基建基础", POWER_GRID: "电力配网强电工程", GREEN_ENERGY: "绿电配网与充电桩",
+                STEEL_CEMENT: "大宗钢材水泥集采", HARDWARE_TOOLS: "物资五金配件采购", SUPERVISE_COST: "工程监理造价审计", CONSULT_AGENT: "代理咨询可研研究"
+            },
+            pools: {
+                GROUT_MAT: [], ADDITIVE_MAT: [],
+                IT_SOFTWARE: [], CLOUD_INFRA: [], CIVIL_DESIGN: [], TECH_BIM: [], ROAD_BRIDGE: [], EARTH_STRUCT: [],
+                POWER_GRID: [], GREEN_ENERGY: [], STEEL_CEMENT: [], HARDWARE_TOOLS: [], SUPERVISE_COST: [], CONSULT_AGENT: []
+            },
+            logs: ["📡 [双路外部信道并网大吉] 邮件系统直达与招采官源直达已亮灯！"],
+            subscription: { keywords: '', exclude_keywords: '', selectedCats: [] },
+            activeGalleryCategory: null, galleryTitle: '', galleryList: []
+        },
+        created() {
+            if (this.username) this.fetchSubscription();
+            this.fetchAllVaults();
+        },
+        methods: {
+            filteredPool(key) {
+                const pool = this.pools[key] || [];
+                if (!this.searchQuery.trim()) return pool;
+                const q = this.searchQuery.toLowerCase().trim();
+                return pool.filter(item => item.title.toLowerCase().includes(q));
+            },
+            fetchAllVaults() {
+                Object.keys(this.catMapping).forEach(c => {
+                    axios.get(`${API_BASE}/api/tenders/list?category=${c}&t=${new Date().getTime()}`)
+                    .then(res => { 
+                        this.pools[c] = res.data || []; 
+                        if (this.activeGalleryCategory === c) this.galleryList = this.pools[c];
+                    });
+                });
+            },
+            openIndependentDetail(tender) {
+                const targetId = tender.origin_id || tender.originId;
+                const encodedUrl = encodeURIComponent(tender.origin_url || tender.originUrl || '');
+                if (targetId) window.open(`/detail.html?id=${targetId}&sourceUrl=${encodedUrl}`, '_blank');
+            },
+            enterCategoryGallery(catKey, labelTitle, fullFilteredList) {
+                this.activeGalleryCategory = catKey;
+                this.galleryTitle = labelTitle;
+                this.galleryList = fullFilteredList;
+                this.logs.unshift(`📂 正在调取 [${labelTitle}] 的历史存量全量画廊...`);
+                window.scrollTo({ top: 0, behavior: 'instant' });
+            },
+            exitGalleryToHub() {
+                this.activeGalleryCategory = null;
+                this.galleryTitle = '';
+                this.galleryList = [];
+                this.logs.unshift("🔙 返回 14 分类主控制大厅。");
+            },
+            fetchSubscription() {
+                axios.get(`${API_BASE}/api/subscribe/get?username=${this.username}`).then(res => {
+                    if (res.data) {
+                        this.subscription.keywords = res.data.keywords || '';
+                        this.subscription.exclude_keywords = res.data.exclude_keywords || '';
+                        const catsStr = res.data.sub_categories || '';
+                        this.subscription.selectedCats = catsStr ? catsStr.split(',') : [];
+                    }
+                });
+            },
+            toggleCategoryCategorySubscription(catKey) {
+                const index = this.subscription.selectedCats.indexOf(catKey);
+                if (index > -1) {
+                    this.subscription.selectedCats.splice(index, 1);
+                    this.logs.unshift(`🔔 [解除] 取消监控 [${this.catMapping[catKey]}] 栏目.`);
+                } else {
+                    this.subscription.selectedCats.push(catKey);
+                    this.logs.unshift(`📡 [锁定] 正在垂直监控 [${this.catMapping[catKey]}] 栏目新公告.`);
                 }
-            }
+                this.executeSavePipeline(false);
+            },
+            saveSubscriptionDirect() {
+                this.executeSavePipeline(true);
+            },
+            executeSavePipeline(showAlert) {
+                const payload = {
+                    username: this.username,
+                    keywords: this.subscription.keywords,
+                    exclude_keywords: this.subscription.exclude_keywords,
+                    sub_categories: this.subscription.selectedCats.join(',')
+                };
+                axios.post(`${API_BASE}/api/subscribe/save`, payload).then(res => { 
+                    if (showAlert) alert("策略配置成功锁死！"); 
+                });
+            },
+            forceTriggerRadar() {
+                this.logs.unshift("⚡ [14通栏雷达重炮盲炸启动] 正在追溯倒序时光链...");
+                axios.post(`${API_BASE}/api/radar/force-trigger`).then(res => {
+                    alert(res.data.message);
+                    this.fetchAllVaults();
+                });
+            },
+            logout() { localStorage.removeItem('mail_username'); window.location.reload(); }
         }
-        // update position
-        for(let p of particles) {
-            p.x += p.speedX;
-            p.y += p.speedY;
-            if(p.x < 0) p.x = 1;
-            if(p.x > 1) p.x = 0;
-            if(p.y < 0) p.y = 1;
-            if(p.y > 1) p.y = 0;
-        }
-        requestAnimationFrame(drawParticles);
-    }
-
-    function setupCanvas() {
-        resizeCanvas();
-        initParticles();
-        drawParticles();
-    }
-    window.addEventListener('resize', () => {
-        resizeCanvas();
     });
-    setupCanvas();
-
-    // smooth scroll
-    document.querySelectorAll('a[href^="#"]').forEach(anchor => {
-        anchor.addEventListener('click', function(e) {
-            e.preventDefault();
-            const target = document.querySelector(this.getAttribute('href'));
-            if(target) target.scrollIntoView({ behavior: 'smooth' });
-        });
-    });
-    document.getElementById('exploreBtn')?.addEventListener('click', () => {
-        document.getElementById('neural-pillars').scrollIntoView({ behavior: 'smooth' });
-    });
-
-    const deployBtn = document.getElementById('githubDeployBtn');
-    const deployNowButton = document.getElementById('deployNowButton');
-    function showDeploy() {
-        alert("✨ 部署协议已激活 ✨\n\n1. 将代码保存为 index.html，推送至任意 GitHub 仓库。\n2. 登录 Cloudflare Pages → 连接 GitHub → 选择仓库。\n3. 保持默认构建设置 → 保存并部署。\n4. 数秒后获得公网链接：https://你的项目.pages.dev\n\n蜀道AI超维面板已上线全球边缘网络！");
-    }
-    if(deployBtn) deployBtn.addEventListener('click', showDeploy);
-    if(deployNowButton) deployNowButton.addEventListener('click', showDeploy);
-
-    console.log("%c蜀道集团 赛博AI战略启动 | 五大赛道渗透率目标72% | Cloudflare就绪", "color:#0ff; font-size:14px; font-family:monospace");
 </script>
 </body>
 </html>
